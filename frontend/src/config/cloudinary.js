@@ -7,11 +7,39 @@ export const VITE_CLOUDINARY_CLOUD_NAME = String(
 
 export const CLOUDINARY_COURSES_FOLDER = "kyk/courses";
 
+/**
+ * Delivery transforms for course playback: smaller files, faster start.
+ * q_auto:eco — aggressive size reduction; f_auto — best browser format;
+ * w_1280,c_limit — cap resolution for web lessons; vc_auto — web-friendly codec.
+ */
+export const COURSE_VIDEO_DELIVERY_TRANSFORMS = "q_auto:eco/f_auto/w_1280,c_limit,vc_auto";
+
 export function cloudinaryVideoUrl(publicId, cloudName = VITE_CLOUDINARY_CLOUD_NAME) {
   const cloud = String(cloudName || "").trim();
   const id = String(publicId || "").replace(/^\/+|\/+$/g, "");
   if (!cloud || !id) return "";
-  return `https://res.cloudinary.com/${cloud}/video/upload/q_auto,f_auto/${id}`;
+  return `https://res.cloudinary.com/${cloud}/video/upload/${COURSE_VIDEO_DELIVERY_TRANSFORMS}/${id}`;
+}
+
+/**
+ * Inject (or replace) delivery transforms on an existing Cloudinary video URL.
+ * Leaves non-Cloudinary URLs unchanged.
+ */
+export function optimizeCloudinaryVideoUrl(url) {
+  const raw = String(url || "").trim();
+  if (!raw) return "";
+  const marker = "/video/upload/";
+  const idx = raw.indexOf(marker);
+  if (idx === -1 || !raw.includes("res.cloudinary.com")) return raw;
+  const prefix = raw.slice(0, idx + marker.length);
+  const rest = raw.slice(idx + marker.length);
+  const versionTail = rest.match(/(v\d+\/.+)$/);
+  if (versionTail) {
+    return `${prefix}${COURSE_VIDEO_DELIVERY_TRANSFORMS}/${versionTail[1]}`;
+  }
+  const leaf = rest.split("/").filter(Boolean).pop();
+  if (!leaf) return raw;
+  return `${prefix}${COURSE_VIDEO_DELIVERY_TRANSFORMS}/${leaf}`;
 }
 
 export async function fetchCloudinaryStatus() {

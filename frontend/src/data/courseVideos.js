@@ -4,7 +4,7 @@
  * (folder kyk/courses/{slug}/t01 … t05).
  */
 import { COURSE_BLOGS, isCareerGuide, slugifyTitle } from "./courseBlogs";
-import { cloudinaryVideoUrl } from "@/config/cloudinary";
+import { cloudinaryVideoUrl, optimizeCloudinaryVideoUrl } from "@/config/cloudinary";
 import { courseUnitPrice } from "@/config/pricing";
 
 const LESSON_LABELS = [
@@ -20,8 +20,94 @@ const LESSON_MINS = [8, 12, 15, 10];
  * Optional overrides after videos are uploaded.
  * Example:
  * { "python-programming": { "t01-v01": { publicId: "kyk/courses/python-programming/t01/v01", ready: true } } }
+ *
+ * Full `url` wins over the generated Cloudinary path. Data Science videos live at cloud `dxfzm62bv`
+ * with public IDs at the upload root (not under kyk/courses/…).
  */
-export const COURSE_VIDEO_OVERRIDES = {};
+export const COURSE_VIDEO_OVERRIDES = {
+  "data-science": {
+    "t01-v01": {
+      publicId: "Data_Wrangling-introduction-compressed_nwczsr",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501261/Data_Wrangling-introduction-compressed_nwczsr.mp4",
+    },
+    "t01-v02": {
+      publicId: "Data_Wrangling__Assembly_Line-compressed_btrwdq",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501216/Data_Wrangling__Assembly_Line-compressed_btrwdq.mp4",
+    },
+    "t01-v03": {
+      publicId: "Data_Hidden_Engine-compressed_fcczyd",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501280/Data_Hidden_Engine-compressed_fcczyd.mp4",
+    },
+    "t01-v04": {
+      publicId: "data-wrangling-project-and-recap-video_overview-compressed_x6obed",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501230/data-wrangling-project-and-recap-video_overview-compressed_x6obed.mp4",
+    },
+    "t02-v01": {
+      publicId: "Data_Detective_s_EDA_Guide-compressed_iueg2e",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501276/Data_Detective_s_EDA_Guide-compressed_iueg2e.mp4",
+    },
+    "t02-v02": {
+      publicId: "EDA-Core_Concept_video-compressed_uudbsk",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501271/EDA-Core_Concept_video-compressed_uudbsk.mp4",
+    },
+    "t02-v03": {
+      publicId: "Hands-On_EDA_with_Python-compressed_yguyo8",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501278/Hands-On_EDA_with_Python-compressed_yguyo8.mp4",
+    },
+    "t02-v04": {
+      publicId: "EDA-project_and_recap_video-compressed_gfhr6u",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501261/EDA-project_and_recap_video-compressed_gfhr6u.mp4",
+    },
+    "t03-v01": {
+      publicId: "ML-models_intro_video-compressed_xov8do",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501286/ML-models_intro_video-compressed_xov8do.mp4",
+    },
+    "t03-v02": {
+      publicId: "ML_model_-_Core_concept_Video-compressed_msz9hd",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501277/ML_model_-_Core_concept_Video-compressed_msz9hd.mp4",
+    },
+    "t03-v03": {
+      publicId: "ml-models-hands-on-practice-video-compressed_gsfhmo",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501278/ml-models-hands-on-practice-video-compressed_gsfhmo.mp4",
+    },
+    "t03-v04": {
+      publicId: "The_ML_Project_and_recap_video-compressed_ernboy",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501268/The_ML_Project_and_recap_video-compressed_ernboy.mp4",
+    },
+    "t04-v01": {
+      publicId: "Feature_Engineering_intro_video-compressed_gwnb7d",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501299/Feature_Engineering_intro_video-compressed_gwnb7d.mp4",
+    },
+    "t04-v02": {
+      publicId: "Feature_EngineFeature_Engineering-core_conceptering_project_and_recap-compressed_e7auxt",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501275/Feature_EngineFeature_Engineering-core_conceptering_project_and_recap-compressed_e7auxt.mp4",
+    },
+    "t04-v03": {
+      publicId: "Feature_Engineering_hands_on_practice_video-compressed_rvyd5t",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501274/Feature_Engineering_hands_on_practice_video-compressed_rvyd5t.mp4",
+    },
+    "t04-v04": {
+      publicId: "Feature_Engineering_project_and_recap-compressed_syoddk",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501272/Feature_Engineering_project_and_recap-compressed_syoddk.mp4",
+    },
+    "t05-v01": {
+      publicId: "Deployment_Intro_video-compressed_m7lvdk",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501266/Deployment_Intro_video-compressed_m7lvdk.mp4",
+    },
+    "t05-v02": {
+      publicId: "Modern_Deployment_core_videos-compressed_smpvpy",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501258/Modern_Deployment_core_videos-compressed_smpvpy.mp4",
+    },
+    "t05-v03": {
+      publicId: "Deployment_hands_on_practice_video-compressed_us5y4j",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501253/Deployment_hands_on_practice_video-compressed_us5y4j.mp4",
+    },
+    "t05-v04": {
+      publicId: "deployment-hands-on-practice-video-1-compressed_f0pwnv",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501269/deployment-hands-on-practice-video-1-compressed_f0pwnv.mp4",
+    },
+  },
+};
 
 export function catalogCourseId(slug) {
   return `course-${String(slug || "").trim()}`;
@@ -51,7 +137,8 @@ function buildCurriculum({ slug, title, modules, image, category, categoryId, in
       const publicId = `kyk/courses/${slug}/${topicKey}/v${pad2(vi + 1)}`;
       const override = COURSE_VIDEO_OVERRIDES[slug]?.[videoKey] || {};
       const resolvedPublicId = override.publicId || publicId;
-      const url = override.url || cloudinaryVideoUrl(resolvedPublicId, cloudName);
+      const rawUrl = override.url || cloudinaryVideoUrl(resolvedPublicId, cloudName);
+      const url = optimizeCloudinaryVideoUrl(rawUrl) || rawUrl;
       const ready = Boolean(url);
       return {
         id: `${catalogCourseId(slug)}-${videoKey}`,

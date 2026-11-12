@@ -43,6 +43,8 @@ export default function VideoPlayer({ lesson, videoTimeRef }) {
         key={lesson.videoUrl}
         src={lesson.videoUrl}
         className="w-full h-full object-contain"
+        preload="metadata"
+        playsInline
         muted={muted}
         onTimeUpdate={onTimeUpdate}
         onLoadedMetadata={onLoadedMetadata}
