@@ -9,10 +9,10 @@ export const CLOUDINARY_COURSES_FOLDER = "kyk/courses";
 
 /**
  * Delivery transforms for course playback: smaller files, faster start.
- * q_auto:eco — aggressive size reduction; f_auto — best browser format;
- * w_1280,c_limit — cap resolution for web lessons; vc_auto — web-friendly codec.
+ * Prefer H.264 MP4 so HTML5 <video> preview/players work reliably in all browsers
+ * (f_auto can hand some clients WebM/HEVC that fail in a bare video tag).
  */
-export const COURSE_VIDEO_DELIVERY_TRANSFORMS = "q_auto:eco/f_auto/w_1280,c_limit,vc_auto";
+export const COURSE_VIDEO_DELIVERY_TRANSFORMS = "q_auto:eco/w_1280,c_limit,vc_h264/f_mp4";
 
 export function cloudinaryVideoUrl(publicId, cloudName = VITE_CLOUDINARY_CLOUD_NAME) {
   const cloud = String(cloudName || "").trim();

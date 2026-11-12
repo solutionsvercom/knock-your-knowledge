@@ -137,7 +137,14 @@ function buildCurriculum({ slug, title, modules, image, category, categoryId, in
       const publicId = `kyk/courses/${slug}/${topicKey}/v${pad2(vi + 1)}`;
       const override = COURSE_VIDEO_OVERRIDES[slug]?.[videoKey] || {};
       const resolvedPublicId = override.publicId || publicId;
-      const rawUrl = override.url || cloudinaryVideoUrl(resolvedPublicId, cloudName);
+      const deliveryCloud =
+        cloudName ||
+        (override.url && String(override.url).includes("res.cloudinary.com/")
+          ? String(override.url).split("res.cloudinary.com/")[1]?.split("/")[0]
+          : "") ||
+        "dxfzm62bv";
+      const rawUrl =
+        override.url || cloudinaryVideoUrl(resolvedPublicId, deliveryCloud);
       const url = optimizeCloudinaryVideoUrl(rawUrl) || rawUrl;
       const ready = Boolean(url);
       return {

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getBlogBySlug, isCareerGuide } from "@/data/courseBlogs";
@@ -38,6 +38,27 @@ export default function CourseVideos() {
   const product = catalogCourseProduct(post);
   const careerGuide = isCareerGuide(post);
 
+  const previewVideo = useMemo(() => {
+    if (!curriculum?.topics) return null;
+    for (const topic of curriculum.topics) {
+      const hit = topic.videos.find((v) => v.isFreePreview && v.url);
+      if (hit) return hit;
+    }
+    return curriculum.topics[0]?.videos?.find((v) => v.url) || null;
+  }, [curriculum]);
+
+  const [activeVideoId, setActiveVideoId] = useState(null);
+  const activeVideo = useMemo(() => {
+    if (!curriculum?.topics) return previewVideo;
+    if (activeVideoId) {
+      for (const topic of curriculum.topics) {
+        const hit = topic.videos.find((v) => v.id === activeVideoId && v.url);
+        if (hit) return hit;
+      }
+    }
+    return previewVideo;
+  }, [curriculum, activeVideoId, previewVideo]);
+
   const enroll = () => {
     if (!product) return;
     addItem(product);
@@ -47,6 +68,15 @@ export default function CourseVideos() {
       return;
     }
     navigate("/Checkout");
+  };
+
+  const onSelectVideo = (video) => {
+    if (!video?.url) return;
+    if (video.isFreePreview) {
+      setActiveVideoId(video.id);
+      return;
+    }
+    enroll();
   };
 
   if (!post || careerGuide || !curriculum) {
@@ -59,6 +89,8 @@ export default function CourseVideos() {
       </div>
     );
   }
+
+  const readyCount = lessons.filter((l) => l.url || l.videoUrl).length;
 
   return (
     <div className="min-h-screen" style={{ background: "#020817" }}>
@@ -83,8 +115,7 @@ export default function CourseVideos() {
             {post.title} videos
           </h1>
           <p className="text-sm max-w-2xl mb-6" style={{ color: "#94a3b8" }}>
-            Twenty lessons across five topics. Enroll in this course on its own — same checkout as internships.
-            Videos play here once they are uploaded to Cloudinary.
+            Watch the free preview below. The remaining lessons unlock after you enroll in this course.
           </p>
           <div className="flex flex-wrap gap-3">
             <button
@@ -108,13 +139,44 @@ export default function CourseVideos() {
               }}
             >
               <Sparkles className="w-3.5 h-3.5" style={{ color: "#c4b5fd" }} />
-              {cloud?.ready ? "Cloudinary connected — add files with the listed public IDs" : "Cloudinary pending — curriculum is ready for your videos"}
+              {readyCount} of {lessons.length} videos uploaded
             </span>
           </div>
         </div>
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+        {activeVideo?.url ? (
+          <section
+            className="rounded-2xl overflow-hidden"
+            style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}
+          >
+            <div className="px-5 py-4 flex items-center justify-between gap-3" style={{ background: "rgba(52,211,153,0.08)" }}>
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-widest mb-1" style={{ color: "#34d399" }}>
+                  Free preview
+                </p>
+                <h2 className="text-sm font-bold text-white">{activeVideo.title}</h2>
+              </div>
+              <span className="text-xs flex items-center gap-1" style={{ color: "#64748b" }}>
+                <Clock className="w-3 h-3" /> {activeVideo.durationMins} min
+              </span>
+            </div>
+            <div className="bg-black aspect-video">
+              <video
+                key={activeVideo.url}
+                src={activeVideo.url}
+                controls
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-contain"
+              >
+                Your browser does not support this video.
+              </video>
+            </div>
+          </section>
+        ) : null}
+
         {curriculum.topics.map((topic, ti) => (
           <section
             key={topic.id}
@@ -136,36 +198,71 @@ export default function CourseVideos() {
               </div>
             </div>
             <ul className="divide-y" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
-              {topic.videos.map((video) => (
-                <li key={video.id} className="px-5 py-3.5 flex items-center gap-3">
-                  <div
-                    className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{
-                      background: video.ready ? "rgba(124,58,237,0.2)" : "rgba(255,255,255,0.05)",
-                    }}
-                  >
-                    {video.ready ? (
-                      <PlayCircle className="w-4 h-4" style={{ color: "#a78bfa" }} />
-                    ) : (
-                      <Lock className="w-3.5 h-3.5" style={{ color: "#475569" }} />
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm text-white font-medium truncate">{video.title}</p>
-                    <p className="text-[11px] mt-0.5" style={{ color: "#475569" }}>
-                      {video.publicId}
-                    </p>
-                  </div>
-                  <span className="flex items-center gap-1 text-xs flex-shrink-0" style={{ color: "#64748b" }}>
-                    <Clock className="w-3 h-3" /> {video.durationMins} min
-                  </span>
-                  {video.isFreePreview ? (
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md" style={{ color: "#34d399", background: "rgba(52,211,153,0.1)" }}>
-                      Preview
-                    </span>
-                  ) : null}
-                </li>
-              ))}
+              {topic.videos.map((video) => {
+                const hasLink = Boolean(video.url);
+                const isActive = activeVideo?.id === video.id;
+                const canPlayNow = hasLink && video.isFreePreview;
+                return (
+                  <li key={video.id}>
+                    <button
+                      type="button"
+                      onClick={() => onSelectVideo(video)}
+                      disabled={!hasLink}
+                      className="w-full px-5 py-3.5 flex items-center gap-3 text-left transition-colors disabled:cursor-not-allowed"
+                      style={{
+                        background: isActive ? "rgba(52,211,153,0.08)" : "transparent",
+                      }}
+                    >
+                      <div
+                        className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                        style={{
+                          background: canPlayNow
+                            ? "rgba(52,211,153,0.2)"
+                            : hasLink
+                              ? "rgba(124,58,237,0.2)"
+                              : "rgba(255,255,255,0.05)",
+                        }}
+                      >
+                        {canPlayNow ? (
+                          <PlayCircle className="w-4 h-4" style={{ color: "#34d399" }} />
+                        ) : hasLink ? (
+                          <Lock className="w-3.5 h-3.5" style={{ color: "#a78bfa" }} />
+                        ) : (
+                          <Lock className="w-3.5 h-3.5" style={{ color: "#475569" }} />
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm text-white font-medium truncate">{video.title}</p>
+                        <p className="text-[11px] mt-0.5" style={{ color: "#64748b" }}>
+                          {canPlayNow
+                            ? "Free preview — tap to play"
+                            : hasLink
+                              ? "Uploaded · enroll to unlock"
+                              : "Coming soon"}
+                        </p>
+                      </div>
+                      <span className="flex items-center gap-1 text-xs flex-shrink-0" style={{ color: "#64748b" }}>
+                        <Clock className="w-3 h-3" /> {video.durationMins} min
+                      </span>
+                      {video.isFreePreview && hasLink ? (
+                        <span
+                          className="text-[10px] font-semibold px-2 py-0.5 rounded-md flex-shrink-0"
+                          style={{ color: "#34d399", background: "rgba(52,211,153,0.1)" }}
+                        >
+                          Preview
+                        </span>
+                      ) : hasLink ? (
+                        <span
+                          className="text-[10px] font-semibold px-2 py-0.5 rounded-md flex-shrink-0"
+                          style={{ color: "#a78bfa", background: "rgba(167,139,250,0.12)" }}
+                        >
+                          Enroll
+                        </span>
+                      ) : null}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ))}
@@ -177,7 +274,9 @@ export default function CourseVideos() {
             border: "1px solid rgba(167,139,250,0.25)",
           }}
         >
-          <p className="text-white font-semibold mb-1">{lessons.length} videos ready to attach</p>
+          <p className="text-white font-semibold mb-1">
+            {readyCount} videos uploaded · unlock full access when you enroll
+          </p>
           <p className="text-sm mb-5" style={{ color: "#94a3b8" }}>
             Enroll in {post.title} separately — you do not need the full internship track.
           </p>
