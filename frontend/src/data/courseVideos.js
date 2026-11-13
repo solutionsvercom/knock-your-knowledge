@@ -21,8 +21,9 @@ const LESSON_MINS = [8, 12, 15, 10];
  * Example:
  * { "python-programming": { "t01-v01": { publicId: "kyk/courses/python-programming/t01/v01", ready: true } } }
  *
- * Full `url` wins over the generated Cloudinary path. Data Science videos live at cloud `dxfzm62bv`
- * with public IDs at the upload root (not under kyk/courses/…).
+ * Full `url` wins over the generated Cloudinary path. Course videos live at cloud `dxfzm62bv`
+ * with public IDs at the upload root (not under kyk/courses/…). Delivery compression is applied
+ * via optimizeCloudinaryVideoUrl (eco quality + capped 1280p H.264 MP4).
  */
 export const COURSE_VIDEO_OVERRIDES = {
   "data-science": {
@@ -105,6 +106,88 @@ export const COURSE_VIDEO_OVERRIDES = {
     "t05-v04": {
       publicId: "deployment-hands-on-practice-video-1-compressed_f0pwnv",
       url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794501269/deployment-hands-on-practice-video-1-compressed_f0pwnv.mp4",
+    },
+  },
+  "mern-stack-development": {
+    "t01-v01": {
+      publicId: "React_Fundamentals-compressed_fwbna2",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556174/React_Fundamentals-compressed_fwbna2.mp4",
+    },
+    "t01-v02": {
+      publicId: "React_Fundamentals_Core_concepts-compressed_l1eihl",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556161/React_Fundamentals_Core_concepts-compressed_l1eihl.mp4",
+    },
+    "t01-v03": {
+      publicId: "React_Fundamentals_Hands-on_practice_video-compressed_tlzw1y",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556176/React_Fundamentals_Hands-on_practice_video-compressed_tlzw1y.mp4",
+    },
+    "t01-v04": {
+      publicId: "react-fundamentals-project-and-recap-video-compressed_ihhi8z",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556180/react-fundamentals-project-and-recap-video-compressed_ihhi8z.mp4",
+    },
+    "t02-v01": {
+      publicId: "node-express-introduction-video-compressed_qe7hpw",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556195/node-express-introduction-video-compressed_qe7hpw.mp4",
+    },
+    "t02-v02": {
+      publicId: "Node___Express_CORE_concept-compressed_wp9bp8",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556201/Node___Express_CORE_concept-compressed_wp9bp8.mp4",
+    },
+    "t02-v03": {
+      publicId: "node-express-hands-on-practice-video-compressed_svtppf",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556199/node-express-hands-on-practice-video-compressed_svtppf.mp4",
+    },
+    "t02-v04": {
+      publicId: "node-express-project-and-recap-video-compressed_sgtpkq",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556192/node-express-project-and-recap-video-compressed_sgtpkq.mp4",
+    },
+    "t03-v01": {
+      publicId: "MongoDB_CRUD_Introduction_video-compressed_x5js7t",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556192/MongoDB_CRUD_Introduction_video-compressed_x5js7t.mp4",
+    },
+    "t03-v02": {
+      publicId: "MongoDB_core_concept-compressed_cl5589",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556195/MongoDB_core_concept-compressed_cl5589.mp4",
+    },
+    "t03-v03": {
+      publicId: "MongoDB_CRUD_Hands-on_practice_video-compressed_p2mmnx",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556206/MongoDB_CRUD_Hands-on_practice_video-compressed_p2mmnx.mp4",
+    },
+    "t03-v04": {
+      publicId: "MongoDB_CRUD_Project_recap-video-compressed_ia1emw",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556209/MongoDB_CRUD_Project_recap-video-compressed_ia1emw.mp4",
+    },
+    "t04-v01": {
+      publicId: "MERN_Auth_introduction_video-compressed_tgw3xg",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556222/MERN_Auth_introduction_video-compressed_tgw3xg.mp4",
+    },
+    "t04-v02": {
+      publicId: "Auth___JWT_in_MERN_core_concept-compressed_c5ymal",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556236/Auth___JWT_in_MERN_core_concept-compressed_c5ymal.mp4",
+    },
+    "t04-v03": {
+      publicId: "Auth_JWT_Hands-on_practice_video-compressed_zj8dro",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556219/Auth_JWT_Hands-on_practice_video-compressed_zj8dro.mp4",
+    },
+    "t04-v04": {
+      publicId: "Auth_JWT_Project_recap_video-compressed_rsr3zm",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556228/Auth_JWT_Project_recap_video-compressed_rsr3zm.mp4",
+    },
+    "t05-v01": {
+      publicId: "Full-Stack_Project_Introduction_video-compressed_z0kyiy",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556218/Full-Stack_Project_Introduction_video-compressed_z0kyiy.mp4",
+    },
+    "t05-v02": {
+      publicId: "Full-Stack_Project_Core_concepts_video-compressed_ffriwl",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556204/Full-Stack_Project_Core_concepts_video-compressed_ffriwl.mp4",
+    },
+    "t05-v03": {
+      publicId: "Full-Stack_Project_Hands-on_practice-video-compressed_drozhk",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556221/Full-Stack_Project_Hands-on_practice-video-compressed_drozhk.mp4",
+    },
+    "t05-v04": {
+      publicId: "Full-Stack_Project_Project_recap_video_resources_video-compressed_rtxlgc",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556213/Full-Stack_Project_Project_recap_video_resources_video-compressed_rtxlgc.mp4",
     },
   },
 };
