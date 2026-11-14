@@ -6,9 +6,25 @@ export const CONTACT_EMAIL = "kyourk2024@gmail.com";
 export const CONTACT_PHONE = "+91 83840 45913";
 export const CONTACT_PHONE_TEL = "+918384045913";
 
-export const SOCIAL_INSTAGRAM_URL =
-  "https://www.instagram.com/kyk20.24?igsh=MXU1YzY5bzZzd3A2Mg==";
-export const SOCIAL_FACEBOOK_URL = "https://www.facebook.com/share/p/1EWAUHwdDj/";
+export const SOCIAL_FACEBOOK_URL =
+  "https://www.facebook.com/profile.php?id=61591814168836";
+export const SOCIAL_INSTAGRAM_URL = "https://www.instagram.com/knockyourknowledge_/";
+export const SOCIAL_MEDIUM_URL = "https://medium.com/@kyourk2024";
+export const SOCIAL_QUORA_URL = "https://www.quora.com/profile/Knock-Your-Knowledge";
+export const SOCIAL_REDDIT_URL = "https://www.reddit.com/user/KnockYourKnowledge/";
+export const SOCIAL_YOUTUBE_URL = "https://www.youtube.com/@KnockYourKnowledg";
+/** Direct company page (not the YouTube redirect wrapper). */
+export const SOCIAL_LINKEDIN_URL = "https://www.linkedin.com/company/knock-your-knowledge/";
+
+export const SOCIAL_LINKS = [
+  { label: "Facebook", href: SOCIAL_FACEBOOK_URL },
+  { label: "Instagram", href: SOCIAL_INSTAGRAM_URL },
+  { label: "Medium", href: SOCIAL_MEDIUM_URL },
+  { label: "Quora", href: SOCIAL_QUORA_URL },
+  { label: "Reddit", href: SOCIAL_REDDIT_URL },
+  { label: "YouTube", href: SOCIAL_YOUTUBE_URL },
+  { label: "LinkedIn", href: SOCIAL_LINKEDIN_URL },
+];
 
 export const KYK_LOGO_SRC = "/kyk-logo.png";
 

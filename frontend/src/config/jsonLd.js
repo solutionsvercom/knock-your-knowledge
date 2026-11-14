@@ -3,7 +3,7 @@ import { getBlogBySlug, slugifyTitle } from "@/data/courseBlogs";
 import { INTERNSHIP_FEE_AMOUNT, INTERNSHIP_PAGES, RETAIL_BUNDLES, retailOfferForTitle } from "@/config/pricing";
 import { BUNDLE_PAGE_COPY } from "@/data/bundlePageCopy";
 import { INTERNSHIP_PAGE_COPY } from "@/data/internshipPageCopy";
-import { CONTACT_EMAIL, CONTACT_PHONE_TEL, SOCIAL_FACEBOOK_URL, SOCIAL_INSTAGRAM_URL } from "@/config/contact";
+import { CONTACT_EMAIL, CONTACT_PHONE_TEL, SOCIAL_LINKS } from "@/config/contact";
 import {
   BUNDLE_SEO,
   CAREER_SEO,
@@ -46,7 +46,7 @@ function organizationNode() {
     },
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE_TEL,
-    sameAs: [SOCIAL_INSTAGRAM_URL, SOCIAL_FACEBOOK_URL].filter(Boolean),
+    sameAs: SOCIAL_LINKS.map((s) => s.href).filter(Boolean),
   };
 }
 
