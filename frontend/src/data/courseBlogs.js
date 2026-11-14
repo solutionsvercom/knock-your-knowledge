@@ -135,6 +135,44 @@ const EXTRA_BLOGS = [
     ],
     readMins: 6,
   },
+  {
+    slug: "python-programming-for-beginners-roadmap-2026",
+    title: "Python Programming for Beginners: A Complete Roadmap to Start Coding in 2026",
+    category: "Career Guide",
+    categoryId: "career",
+    image: "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800&q=80",
+    shortDesc:
+      "A beginner-friendly Python roadmap for 2026 — fundamentals, practice habits, and how to start coding with confidence.",
+    duration: "Guide",
+    level: "Beginner",
+    instructor: "KYK Career Team",
+    students: "—",
+    rating: 4.9,
+    tags: ["Python", "Beginners", "Roadmap", "Coding"],
+    modules: ["Python basics", "Practice plan", "Projects", "Next steps", "Career path"],
+    iconColor: "#60a5fa",
+    excerpt:
+      "A beginner-friendly Python roadmap for 2026 — fundamentals, practice habits, and how to start coding with confidence.",
+    intro:
+      "Published on Medium by Knock Your Knowledge. Open the full article for the complete Python beginners roadmap.",
+    whyLearn:
+      "Use this roadmap before or alongside KYK’s Python Programming course on the Development track.",
+    externalUrl:
+      "https://medium.com/@kyourk2024/python-programming-for-beginners-a-complete-roadmap-to-start-coding-in-2026-b309fdfe425d",
+    relatedSlugs: ["python-programming", "how-to-land-your-first-internship", "data-science"],
+    relatedCourseTitles: ["Python Programming", "Data Science", "MERN Stack Development"],
+    relatedInternshipSlugs: ["development"],
+    whoFor: [
+      "Complete beginners who want a clear Python starting path",
+      "Students preparing for KYK Development courses or internships",
+    ],
+    outcomes: [
+      "Understand what to learn first in Python",
+      "Build a simple weekly practice habit",
+      "Connect beginner coding to KYK courses and internships",
+    ],
+    readMins: 8,
+  },
 ];
 
 export const COURSE_BLOGS = [...buildFromCatalog(), ...EXTRA_BLOGS];

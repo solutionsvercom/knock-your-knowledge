@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { CAREER_BLOGS } from "@/data/courseBlogs";
 import { seoForPath } from "@/config/seo";
-import { Clock, BookOpen, Search, ArrowRight } from "lucide-react";
+import { Clock, BookOpen, Search, ArrowRight, ExternalLink } from "lucide-react";
 
 const pageSeo = seoForPath("/Blog");
 
@@ -63,9 +63,9 @@ export default function Blog() {
             Guides for applying to KYK internships and preparing for internship interviews
           </h2>
           <p className="text-base max-w-2xl mx-auto mb-4" style={{ color: "#94a3b8" }}>
-            This Career Guide has two practical articles: how to land a first internship, and internship interview prep.
-            Knock Your Knowledge also offers paid, real-time internship programmes. Those programmes are distinct from
-            KYK courses and course bundles.
+            This Career Guide covers internship applications, interview prep, and beginner learning roadmaps (including
+            our Medium article on starting Python in 2026). Knock Your Knowledge also offers paid, real-time internship
+            programmes. Those programmes are distinct from KYK courses and course bundles.
           </p>
           <p className="text-sm max-w-2xl mx-auto mb-8" style={{ color: "#94a3b8" }}>
             {CAREER_BLOGS.length} career articles on this page. They are not a job guarantee, stipend, or course pack.
@@ -98,64 +98,98 @@ export default function Blog() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((post) => (
-            <Link
-              key={post.slug}
-              to={`/Blog/${post.slug}`}
-              className="group rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:translate-y-[-2px]"
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
-              }}
-              onMouseEnter={(e) => {
+          {filtered.map((post) => {
+            const external = Boolean(post.externalUrl);
+            const cardClass =
+              "group rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:translate-y-[-2px]";
+            const cardStyle = {
+              background: "rgba(255,255,255,0.03)",
+              border: "1px solid rgba(255,255,255,0.08)",
+            };
+            const hoverHandlers = {
+              onMouseEnter: (e) => {
                 e.currentTarget.style.borderColor = "rgba(167,139,250,0.35)";
-              }}
-              onMouseLeave={(e) => {
+              },
+              onMouseLeave: (e) => {
                 e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-              }}
-            >
-              <div className="relative h-40 overflow-hidden">
-                <img
-                  src={post.image}
-                  alt={`${post.title} guide`}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-                <span
-                  className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold"
-                  style={{
-                    background: "rgba(2,8,23,0.75)",
-                    color: post.iconColor || "#a78bfa",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                  }}
-                >
-                  {post.category}
-                </span>
-              </div>
-              <div className="p-5 flex flex-col flex-1">
-                <h2
-                  className="text-base font-bold text-white mb-2 line-clamp-2 group-hover:text-violet-300 transition-colors"
-                  style={{ fontFamily: "'Poppins', sans-serif" }}
-                >
-                  {post.title}
-                </h2>
-                <p className="text-xs leading-relaxed mb-4 line-clamp-2 flex-1" style={{ color: "#64748b" }}>
-                  {post.excerpt}
-                </p>
-                <div className="flex items-center text-xs" style={{ color: "#94a3b8" }}>
-                  <span className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5" /> {post.readMins} min read
+              },
+            };
+            const body = (
+              <>
+                <div className="relative h-40 overflow-hidden">
+                  <img
+                    src={post.image}
+                    alt={`${post.title} guide`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  <span
+                    className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold"
+                    style={{
+                      background: "rgba(2,8,23,0.75)",
+                      color: post.iconColor || "#a78bfa",
+                      border: "1px solid rgba(255,255,255,0.1)",
+                    }}
+                  >
+                    {external ? "Medium · Career Guide" : post.category}
                   </span>
                 </div>
-                <span
-                  className="mt-4 inline-flex items-center gap-1 text-sm font-semibold"
-                  style={{ color: "#a78bfa" }}
-                >
-                  Read guide <ArrowRight className="w-4 h-4" />
-                </span>
-              </div>
-            </Link>
-          ))}
+                <div className="p-5 flex flex-col flex-1">
+                  <h2
+                    className="text-base font-bold text-white mb-2 line-clamp-2 group-hover:text-violet-300 transition-colors"
+                    style={{ fontFamily: "'Poppins', sans-serif" }}
+                  >
+                    {post.title}
+                  </h2>
+                  <p className="text-xs leading-relaxed mb-4 line-clamp-2 flex-1" style={{ color: "#64748b" }}>
+                    {post.excerpt}
+                  </p>
+                  <div className="flex items-center text-xs" style={{ color: "#94a3b8" }}>
+                    <span className="flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" /> {post.readMins} min read
+                    </span>
+                  </div>
+                  <span
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold"
+                    style={{ color: "#a78bfa" }}
+                  >
+                    {external ? (
+                      <>
+                        Read on Medium <ExternalLink className="w-4 h-4" />
+                      </>
+                    ) : (
+                      <>
+                        Read guide <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </span>
+                </div>
+              </>
+            );
+            return external ? (
+              <a
+                key={post.slug}
+                href={post.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cardClass}
+                style={cardStyle}
+                {...hoverHandlers}
+              >
+                {body}
+              </a>
+            ) : (
+              <Link
+                key={post.slug}
+                to={`/Blog/${post.slug}`}
+                className={cardClass}
+                style={cardStyle}
+                {...hoverHandlers}
+              >
+                {body}
+              </Link>
+            );
+          })}
         </div>
 
         {filtered.length === 0 ? (
@@ -172,16 +206,30 @@ export default function Blog() {
             Career articles
           </h2>
           <ul className="space-y-2 text-sm">
-            <li>
-              <Link to="/Blog/how-to-land-your-first-internship" className="font-semibold hover:text-violet-200" style={{ color: "#a78bfa" }}>
-                How to Land Your First Internship
-              </Link>
-            </li>
-            <li>
-              <Link to="/Blog/internship-interview-prep" className="font-semibold hover:text-violet-200" style={{ color: "#a78bfa" }}>
-                Internship Interview Prep Essentials
-              </Link>
-            </li>
+            {CAREER_BLOGS.map((post) => (
+              <li key={post.slug}>
+                {post.externalUrl ? (
+                  <a
+                    href={post.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold hover:text-violet-200 inline-flex items-center gap-1.5"
+                    style={{ color: "#a78bfa" }}
+                  >
+                    {post.title}
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                ) : (
+                  <Link
+                    to={`/Blog/${post.slug}`}
+                    className="font-semibold hover:text-violet-200"
+                    style={{ color: "#a78bfa" }}
+                  >
+                    {post.title}
+                  </Link>
+                )}
+              </li>
+            ))}
           </ul>
         </section>
 

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getBlogBySlug, getRelatedBlogs, isCareerGuide } from "@/data/courseBlogs";
@@ -101,6 +101,12 @@ export default function BlogPost() {
   const bundleOffer = !careerGuide && post ? retailOfferForCategory(post.categoryId) : null;
   const internshipPage = bundleOffer ? internshipPageForSlug(bundleOffer.slug) : null;
 
+  useEffect(() => {
+    if (post?.externalUrl) {
+      window.location.replace(post.externalUrl);
+    }
+  }, [post?.externalUrl]);
+
   if (!post) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-4" style={{ background: "#020817" }}>
@@ -109,6 +115,17 @@ export default function BlogPost() {
         <Link to={createPageUrl("Blog")} className="text-sm" style={{ color: "#a78bfa" }}>
           ← Back to Career Guide
         </Link>
+      </div>
+    );
+  }
+
+  if (post.externalUrl) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-4" style={{ background: "#020817" }}>
+        <p className="text-white font-semibold">Opening Medium article…</p>
+        <a href={post.externalUrl} className="text-sm" style={{ color: "#a78bfa" }} rel="noopener noreferrer">
+          Continue to Medium
+        </a>
       </div>
     );
   }
@@ -543,27 +560,42 @@ export default function BlogPost() {
               {related.some((r) => !isCareerGuide(r)) ? "Related courses" : "Related guides"}
             </h2>
             <div className="grid sm:grid-cols-3 gap-4">
-              {related.map((r) => (
-                <Link
-                  key={r.slug}
-                  to={`/Blog/${r.slug}`}
-                  className="rounded-xl overflow-hidden transition-all hover:translate-y-[-2px]"
-                  style={{
-                    background: "rgba(255,255,255,0.03)",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                  }}
-                >
-                  <img
-                    src={r.image}
-                    alt={isCareerGuide(r) ? `${r.title} guide` : courseImgAlt(r.title)}
-                    className="w-full h-24 object-cover"
-                    loading="lazy"
-                  />
-                  <div className="p-3">
-                    <p className="text-xs font-semibold line-clamp-2 text-white">{r.title}</p>
-                  </div>
-                </Link>
-              ))}
+              {related.map((r) => {
+                const cardClass = "rounded-xl overflow-hidden transition-all hover:translate-y-[-2px]";
+                const cardStyle = {
+                  background: "rgba(255,255,255,0.03)",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                };
+                const inner = (
+                  <>
+                    <img
+                      src={r.image}
+                      alt={isCareerGuide(r) ? `${r.title} guide` : courseImgAlt(r.title)}
+                      className="w-full h-24 object-cover"
+                      loading="lazy"
+                    />
+                    <div className="p-3">
+                      <p className="text-xs font-semibold line-clamp-2 text-white">{r.title}</p>
+                    </div>
+                  </>
+                );
+                return r.externalUrl ? (
+                  <a
+                    key={r.slug}
+                    href={r.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cardClass}
+                    style={cardStyle}
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <Link key={r.slug} to={`/Blog/${r.slug}`} className={cardClass} style={cardStyle}>
+                    {inner}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         ) : null}
