@@ -190,6 +190,88 @@ export const COURSE_VIDEO_OVERRIDES = {
       url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1794556213/Full-Stack_Project_Project_recap_video_resources_video-compressed_rtxlgc.mp4",
     },
   },
+  "artificial-intelligence-fundamentals": {
+    "t01-v01": {
+      publicId: "Introduction_to_AI_Introduction_video-compressed_cjgidx",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196605/Introduction_to_AI_Introduction_video-compressed_cjgidx.mp4",
+    },
+    "t01-v02": {
+      publicId: "Introduction_to_AI_Core_concepts-videos-compressed_ewbyjt",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196634/Introduction_to_AI_Core_concepts-videos-compressed_ewbyjt.mp4",
+    },
+    "t01-v03": {
+      publicId: "Introduction_to_AI_Hands-on_practice-video-compressed_eoek5s",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196636/Introduction_to_AI_Hands-on_practice-video-compressed_eoek5s.mp4",
+    },
+    "t01-v04": {
+      publicId: "Introduction_to_AI_Project_recap_video-compressed_hxk0vy",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196596/Introduction_to_AI_Project_recap_video-compressed_hxk0vy.mp4",
+    },
+    "t02-v01": {
+      publicId: "Machine_Learning_Basics_INTRODUCTION_Video-compressed_nwqa0h",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196617/Machine_Learning_Basics_INTRODUCTION_Video-compressed_nwqa0h.mp4",
+    },
+    "t02-v02": {
+      publicId: "Machine_Learning_Basics_Core_concept_video-compressed_ii06l4",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196602/Machine_Learning_Basics_Core_concept_video-compressed_ii06l4.mp4",
+    },
+    "t02-v03": {
+      publicId: "Machine_Learning_Basics_video_Artificial_intelligence-compressed_tdqr46",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196609/Machine_Learning_Basics_video_Artificial_intelligence-compressed_tdqr46.mp4",
+    },
+    "t02-v04": {
+      publicId: "Machine_Learning_Basics_-_Project_and_Recap_videos_AI-compressed_gpolsr",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196610/Machine_Learning_Basics_-_Project_and_Recap_videos_AI-compressed_gpolsr.mp4",
+    },
+    "t03-v01": {
+      publicId: "Artificial_Neural_Networks_introduction_video-compressed_wgvgm0",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196623/Artificial_Neural_Networks_introduction_video-compressed_wgvgm0.mp4",
+    },
+    "t03-v02": {
+      publicId: "Neural_Networks_Core_concepts_Video-compressed_f6j7rr",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196619/Neural_Networks_Core_concepts_Video-compressed_f6j7rr.mp4",
+    },
+    "t03-v03": {
+      publicId: "Neural_Networks_Hands-on_practice_video-compressed_hrxzwz",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196618/Neural_Networks_Hands-on_practice_video-compressed_hrxzwz.mp4",
+    },
+    "t03-v04": {
+      publicId: "Neural_Networks_Project_recap_Video-compressed_lsivet",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196627/Neural_Networks_Project_recap_Video-compressed_lsivet.mp4",
+    },
+    "t04-v01": {
+      publicId: "NLP_Essentials_Introduction_videos-compressed_vlxgv4",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196632/NLP_Essentials_Introduction_videos-compressed_vlxgv4.mp4",
+    },
+    "t04-v02": {
+      publicId: "NLP_Essentials_Core_Concepts_videos-compressed_bxj5ln",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196626/NLP_Essentials_Core_Concepts_videos-compressed_bxj5ln.mp4",
+    },
+    "t04-v03": {
+      publicId: "NLP_Essentials_Hands_On_Practice_video-compressed_afoir1",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196626/NLP_Essentials_Hands_On_Practice_video-compressed_afoir1.mp4",
+    },
+    "t04-v04": {
+      publicId: "NLP_Essentials_Project_recap_video-compressed_wkee94",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196633/NLP_Essentials_Project_recap_video-compressed_wkee94.mp4",
+    },
+    "t05-v01": {
+      publicId: "Real_world_AI_Use_Cases_Introduction_video-compressed_nmashb",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196631/Real_world_AI_Use_Cases_Introduction_video-compressed_nmashb.mp4",
+    },
+    "t05-v02": {
+      publicId: "Real_world_AI_Use_Cases_Core_concepts_videos-compressed_cq6ta4",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196634/Real_world_AI_Use_Cases_Core_concepts_videos-compressed_cq6ta4.mp4",
+    },
+    "t05-v03": {
+      publicId: "Real-world_AI_Use_Cases_Hands-on_practice_video-compressed_nsthkg",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196645/Real-world_AI_Use_Cases_Hands-on_practice_video-compressed_nsthkg.mp4",
+    },
+    "t05-v04": {
+      publicId: "Real-world_AI_Use_Cases_Project_recap_Video-compressed_djt4qx",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196646/Real-world_AI_Use_Cases_Project_recap_Video-compressed_djt4qx.mp4",
+    },
+  },
 };
 
 export function catalogCourseId(slug) {
