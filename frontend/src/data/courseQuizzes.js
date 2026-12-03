@@ -14,6 +14,7 @@ import { TABLEAU_VISUALIZATION_QUIZZES } from "./tableauVisualizationQuizzes";
 import { JIRA_FOR_PROJECT_MANAGEMENT_QUIZZES } from "./jiraForProjectManagementQuizzes";
 import { SEO_SEARCH_ENGINE_OPTIMIZATION_QUIZZES } from "./seoSearchEngineOptimizationQuizzes";
 import { SEM_SEARCH_ENGINE_MARKETING_QUIZZES } from "./semSearchEngineMarketingQuizzes";
+import { SMM_SOCIAL_MEDIA_MARKETING_QUIZZES } from "./smmSocialMediaMarketingQuizzes";
 
 /** { [courseSlug]: { [lessonKey]: Question[] } } */
 export const COURSE_QUIZ_OVERRIDES = {
@@ -29,6 +30,7 @@ export const COURSE_QUIZ_OVERRIDES = {
   "jira-for-project-management": JIRA_FOR_PROJECT_MANAGEMENT_QUIZZES,
   "seo-search-engine-optimization": SEO_SEARCH_ENGINE_OPTIMIZATION_QUIZZES,
   "sem-search-engine-marketing": SEM_SEARCH_ENGINE_MARKETING_QUIZZES,
+  "smm-social-media-marketing": SMM_SOCIAL_MEDIA_MARKETING_QUIZZES,
 };
 
 function hashSeed(str) {
