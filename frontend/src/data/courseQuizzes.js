@@ -17,6 +17,7 @@ import { SEM_SEARCH_ENGINE_MARKETING_QUIZZES } from "./semSearchEngineMarketingQ
 import { SMM_SOCIAL_MEDIA_MARKETING_QUIZZES } from "./smmSocialMediaMarketingQuizzes";
 import { SMO_SOCIAL_MEDIA_OPTIMIZATION_QUIZZES } from "./smoSocialMediaOptimizationQuizzes";
 import { GOOGLE_WEBMASTER_SEARCH_CONSOLE_QUIZZES } from "./googleWebmasterSearchConsoleQuizzes";
+import { AI_TOOLS_IN_DIGITAL_MARKETING_QUIZZES } from "./aiToolsInDigitalMarketingQuizzes";
 
 /** { [courseSlug]: { [lessonKey]: Question[] } } */
 export const COURSE_QUIZ_OVERRIDES = {
@@ -35,6 +36,7 @@ export const COURSE_QUIZ_OVERRIDES = {
   "smm-social-media-marketing": SMM_SOCIAL_MEDIA_MARKETING_QUIZZES,
   "smo-social-media-optimization": SMO_SOCIAL_MEDIA_OPTIMIZATION_QUIZZES,
   "google-webmaster-search-console": GOOGLE_WEBMASTER_SEARCH_CONSOLE_QUIZZES,
+  "ai-tools-in-digital-marketing": AI_TOOLS_IN_DIGITAL_MARKETING_QUIZZES,
 };
 
 function hashSeed(str) {
