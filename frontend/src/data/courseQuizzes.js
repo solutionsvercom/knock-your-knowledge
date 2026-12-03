@@ -8,6 +8,7 @@ import { AI_TOOLS_PRODUCTIVITY_QUIZZES } from "./aiToolsProductivityQuizzes";
 import { DATA_SCIENCE_QUIZZES } from "./dataScienceQuizzes";
 import { MERN_STACK_QUIZZES } from "./mernStackQuizzes";
 import { SQL_FOR_DATA_ANALYSIS_QUIZZES } from "./sqlForDataAnalysisQuizzes";
+import { PYTHON_FOR_ANALYTICS_QUIZZES } from "./pythonForAnalyticsQuizzes";
 
 /** { [courseSlug]: { [lessonKey]: Question[] } } */
 export const COURSE_QUIZ_OVERRIDES = {
@@ -17,6 +18,7 @@ export const COURSE_QUIZ_OVERRIDES = {
   "data-science": DATA_SCIENCE_QUIZZES,
   "mern-stack-development": MERN_STACK_QUIZZES,
   "sql-for-data-analysis": SQL_FOR_DATA_ANALYSIS_QUIZZES,
+  "python-for-analytics": PYTHON_FOR_ANALYTICS_QUIZZES,
 };
 
 function hashSeed(str) {
