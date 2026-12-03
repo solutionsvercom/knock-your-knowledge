@@ -3,10 +3,12 @@
  * Pass mark is enforced in the API at 80%.
  */
 import { AI_FUNDAMENTALS_QUIZZES } from "./aiFundamentalsQuizzes";
+import { PROMPT_ENGINEERING_QUIZZES } from "./promptEngineeringQuizzes";
 
 /** { [courseSlug]: { [lessonKey]: Question[] } } */
 export const COURSE_QUIZ_OVERRIDES = {
   "artificial-intelligence-fundamentals": AI_FUNDAMENTALS_QUIZZES,
+  "prompt-engineering": PROMPT_ENGINEERING_QUIZZES,
 };
 
 function hashSeed(str) {
