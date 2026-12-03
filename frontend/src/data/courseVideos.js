@@ -6,6 +6,7 @@
 import { COURSE_BLOGS, isCareerGuide, slugifyTitle } from "./courseBlogs";
 import { cloudinaryVideoUrl, optimizeCloudinaryVideoUrl } from "@/config/cloudinary";
 import { courseUnitPrice } from "@/config/pricing";
+import { guidePdfForLesson } from "./courseGuides";
 
 const LESSON_LABELS = [
   "Introduction",
@@ -523,10 +524,14 @@ export function getCourseCurriculum(slug, cloudName = "") {
 
 export function flattenCurriculumLessons(curriculum) {
   if (!curriculum?.topics) return [];
-  return curriculum.topics.flatMap((topic) =>
+  const slug = curriculum.slug || "";
+  return curriculum.topics.flatMap((topic, topicIndex) =>
     topic.videos.map((v) => ({
       ...v,
+      moduleKey: topic.id,
       module_title: topic.title,
+      moduleOrder: topicIndex + 1,
+      guidePdfUrl: guidePdfForLesson(slug, v.key) || v.guidePdfUrl || "",
       videoUrl: v.ready ? v.url : "",
       video_url: v.ready ? v.url : "",
       duration: `${v.durationMins} min`,
@@ -535,6 +540,17 @@ export function flattenCurriculumLessons(curriculum) {
       description: `Part of ${topic.title} in ${curriculum.title}.`,
     }))
   );
+}
+
+/** Five module slots for capstone projects (one after each topic’s 4 videos). */
+export function curriculumModules(curriculum) {
+  if (!curriculum?.topics) return [];
+  return curriculum.topics.map((topic, i) => ({
+    moduleKey: topic.id,
+    moduleTitle: topic.title,
+    moduleOrder: i + 1,
+    lessonKeys: topic.videos.map((v) => v.key),
+  }));
 }
 
 export function catalogCourseProduct(postOrSlug) {

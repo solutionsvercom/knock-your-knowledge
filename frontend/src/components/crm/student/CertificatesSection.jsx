@@ -90,13 +90,16 @@ export default function CertificatesSection({ user, enrollments }) {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>My Certificates</h1>
-        <p className="text-sm mt-0.5" style={{ color: "#475569" }}>Certificates earned from completed courses</p>
+        <p className="text-sm mt-0.5" style={{ color: "#475569" }}>
+          Certificates are issued automatically after all five module capstones are approved (≥80% average on content,
+          originality, and graphics).
+        </p>
       </div>
 
-      {/* Uncertified completed courses */}
+      {/* Legacy local claim for older completed enrollments */}
       {uncertified.length > 0 && (
         <div className="rounded-2xl p-4" style={{ background: "rgba(251,191,36,0.06)", border: "1px solid rgba(251,191,36,0.2)" }}>
-          <p className="text-sm font-semibold text-white mb-3">🎓 Ready to claim!</p>
+          <p className="text-sm font-semibold text-white mb-3">Legacy claim (older enrollments)</p>
           <div className="space-y-2">
             {uncertified.map(e => (
               <div key={e.id} className="flex items-center justify-between px-3 py-2.5 rounded-xl"

@@ -17,6 +17,7 @@ import {
   Mail,
   Video,
   KeyRound,
+  FileCheck2,
 } from "lucide-react";
 
 const NAV = [
@@ -25,6 +26,7 @@ const NAV = [
   { to: "/admin/payments", label: "Payments", icon: Receipt },
   { to: "/admin/sales", label: "Sales & Coupons", icon: Tag },
   { to: "/admin/tickets", label: "Tickets", icon: Ticket },
+  { to: "/admin/capstone-reviews", label: "Capstone Reviews", icon: FileCheck2 },
   { to: "/admin/live-classes", label: "Live Classes", icon: Video },
   { to: "/admin/leads", label: "Leads", icon: Mail },
   { to: "/admin/courses", label: "Courses", icon: BookOpen },

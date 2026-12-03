@@ -49,4 +49,13 @@ export const adminApi = {
       }),
     remove: (id) => adminFetch(`/live-classes/${id}`, { method: "DELETE" }),
   },
+  capstones: {
+    list: (status) =>
+      adminFetch(`/capstones${status ? `?status=${encodeURIComponent(status)}` : ""}`),
+    review: (id, body) =>
+      adminFetch(`/capstones/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        body: JSON.stringify(body),
+      }),
+  },
 };

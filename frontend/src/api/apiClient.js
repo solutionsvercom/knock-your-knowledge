@@ -1065,11 +1065,42 @@ export const api = {
     },
   },
 
+  learning: {
+    progress: (courseId) =>
+      authFetch(`/learning/progress?courseId=${encodeURIComponent(courseId)}`),
+    submitQuiz: (body) => authFetch("/learning/quiz/submit", { method: "POST", body }),
+    signCapstone: (body) => authFetch("/learning/capstone/sign", { method: "POST", body }),
+    submitCapstone: (body) => authFetch("/learning/capstone/submit", { method: "POST", body }),
+    certificatesMine: async () => {
+      const data = await authFetch("/learning/certificates/mine");
+      return Array.isArray(data?.certificates) ? data.certificates : [];
+    },
+  },
+
   certificates: {
     mine: async () => {
-      await delay();
       const u = requireUser();
-      return read(KEYS.certificates, []).filter((c) => c.user_id === u.id || c.user_email === u.email);
+      let serverRows = [];
+      try {
+        serverRows = await api.learning.certificatesMine();
+      } catch {
+        serverRows = [];
+      }
+      const local = read(KEYS.certificates, []).filter(
+        (c) => c.user_id === u.id || c.user_email === u.email
+      );
+      const mappedServer = serverRows.map((c) => ({
+        id: c.id,
+        student_email: u.email,
+        student_name: u.full_name,
+        course_id: c.courseId,
+        course_title: c.courseTitle,
+        issued_date: c.issuedAt,
+        certificate_id: c.certificateCode,
+        source: "server",
+      }));
+      const seen = new Set(mappedServer.map((c) => c.course_id));
+      return [...mappedServer, ...local.filter((c) => !seen.has(c.course_id))];
     },
     create: async (data) => {
       await delay();

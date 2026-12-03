@@ -10,6 +10,11 @@ import { LiveClass, serializeLiveClass } from "../models/LiveClass.js";
 import { INTERNSHIP_TRACKS, LIVE_CLASS_TYPES, getTrack, dayBounds } from "../config/tracks.js";
 import { notifyStudentsForLiveClass } from "../utils/notifyLiveClass.js";
 import { cloudinaryConfigured, signCloudinaryUpload } from "../utils/cloudinary.js";
+import {
+  CapstoneSubmission,
+  CAPSTONE_PASS_PCT,
+} from "../models/CapstoneSubmission.js";
+import { tryIssueCertificate } from "./learning.js";
 
 const router = Router();
 
@@ -523,6 +528,128 @@ router.post("/cloudinary/sign", (req, res) => {
     return res.json({ ok: true, ...signCloudinaryUpload({ folder, publicId: publicId || undefined }) });
   } catch (err) {
     return res.status(500).json({ message: err.message || "Could not sign Cloudinary upload." });
+  }
+});
+
+function clampMark(n) {
+  const v = Number(n);
+  if (!Number.isFinite(v)) return null;
+  return Math.max(0, Math.min(100, Math.round(v)));
+}
+
+function serializeCapstone(c) {
+  if (!c) return null;
+  const o = c.toObject ? c.toObject() : c;
+  return {
+    id: o._id,
+    studentEmail: o.studentEmail,
+    studentName: o.studentName,
+    courseId: o.courseId,
+    courseSlug: o.courseSlug,
+    courseTitle: o.courseTitle,
+    moduleKey: o.moduleKey,
+    moduleTitle: o.moduleTitle,
+    moduleOrder: o.moduleOrder,
+    pdfUrl: o.pdfUrl,
+    fileName: o.fileName,
+    fileSizeBytes: o.fileSizeBytes,
+    status: o.status,
+    scores: o.scores,
+    totalPct: o.totalPct,
+    feedback: o.feedback || "",
+    reviewedAt: o.reviewedAt,
+    reviewedBy: o.reviewedBy || "",
+    submittedAt: o.createdAt,
+  };
+}
+
+/** GET /api/admin/capstones?status=pending */
+router.get("/capstones", async (req, res) => {
+  try {
+    const status = String(req.query.status || "").trim().toLowerCase();
+    const filter = {};
+    if (["pending", "approved", "rejected"].includes(status)) filter.status = status;
+    const rows = await CapstoneSubmission.find(filter).sort({ createdAt: -1 }).lean();
+    const ranked = [...rows].sort((a, b) => {
+      const ta = Number(a.totalPct);
+      const tb = Number(b.totalPct);
+      if (Number.isFinite(tb) && Number.isFinite(ta) && tb !== ta) return tb - ta;
+      if (Number.isFinite(tb) && !Number.isFinite(ta)) return 1;
+      if (Number.isFinite(ta) && !Number.isFinite(tb)) return -1;
+      return new Date(b.createdAt) - new Date(a.createdAt);
+    });
+    return res.json({
+      ok: true,
+      passPct: CAPSTONE_PASS_PCT,
+      count: ranked.length,
+      capstones: ranked.map(serializeCapstone),
+    });
+  } catch (err) {
+    console.error("[API] GET /api/admin/capstones", err);
+    return res.status(500).json({ message: "Could not load capstone submissions." });
+  }
+});
+
+/**
+ * PATCH /api/admin/capstones/:id
+ * Body: { content, originality, graphics, feedback?, reviewedBy? }
+ * Marks on content, originality, and graphics (0–100). Average becomes totalPct.
+ * Approved when average >= 80; otherwise rejected.
+ */
+router.patch("/capstones/:id", async (req, res) => {
+  try {
+    const content = clampMark(req.body?.content);
+    const originality = clampMark(req.body?.originality);
+    const graphics = clampMark(req.body?.graphics);
+    if (content == null || originality == null || graphics == null) {
+      return res.status(400).json({
+        message: "content, originality, and graphics scores (0–100) are required.",
+      });
+    }
+    const totalPct = Math.round((content + originality + graphics) / 3);
+    const status = totalPct >= CAPSTONE_PASS_PCT ? "approved" : "rejected";
+    const row = await CapstoneSubmission.findByIdAndUpdate(
+      req.params.id,
+      {
+        $set: {
+          scores: { content, originality, graphics },
+          totalPct,
+          status,
+          feedback: String(req.body?.feedback || "").trim(),
+          reviewedAt: new Date(),
+          reviewedBy: String(req.body?.reviewedBy || "admin").trim() || "admin",
+        },
+      },
+      { new: true }
+    );
+    if (!row) return res.status(404).json({ message: "Capstone submission not found." });
+
+    let certificate = null;
+    if (status === "approved") {
+      certificate = await tryIssueCertificate({
+        studentEmail: row.studentEmail,
+        studentName: row.studentName,
+        courseId: row.courseId,
+        courseSlug: row.courseSlug,
+        courseTitle: row.courseTitle,
+      });
+    }
+
+    return res.json({
+      ok: true,
+      passPct: CAPSTONE_PASS_PCT,
+      capstone: serializeCapstone(row),
+      certificateIssued: Boolean(certificate),
+      certificate: certificate
+        ? {
+            certificateCode: certificate.certificateCode,
+            issuedAt: certificate.issuedAt,
+          }
+        : null,
+    });
+  } catch (err) {
+    console.error("[API] PATCH /api/admin/capstones/:id", err);
+    return res.status(500).json({ message: "Could not update capstone marks." });
   }
 });
 
