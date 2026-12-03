@@ -7,6 +7,7 @@ import { PROMPT_ENGINEERING_QUIZZES } from "./promptEngineeringQuizzes";
 import { AI_TOOLS_PRODUCTIVITY_QUIZZES } from "./aiToolsProductivityQuizzes";
 import { DATA_SCIENCE_QUIZZES } from "./dataScienceQuizzes";
 import { MERN_STACK_QUIZZES } from "./mernStackQuizzes";
+import { SQL_FOR_DATA_ANALYSIS_QUIZZES } from "./sqlForDataAnalysisQuizzes";
 
 /** { [courseSlug]: { [lessonKey]: Question[] } } */
 export const COURSE_QUIZ_OVERRIDES = {
@@ -15,6 +16,7 @@ export const COURSE_QUIZ_OVERRIDES = {
   "8-best-ai-tools-for-productivity": AI_TOOLS_PRODUCTIVITY_QUIZZES,
   "data-science": DATA_SCIENCE_QUIZZES,
   "mern-stack-development": MERN_STACK_QUIZZES,
+  "sql-for-data-analysis": SQL_FOR_DATA_ANALYSIS_QUIZZES,
 };
 
 function hashSeed(str) {
