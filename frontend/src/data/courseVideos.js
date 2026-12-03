@@ -272,6 +272,88 @@ export const COURSE_VIDEO_OVERRIDES = {
       url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196646/Real-world_AI_Use_Cases_Project_recap_Video-compressed_djt4qx.mp4",
     },
   },
+  "prompt-engineering": {
+    "t01-v01": {
+      publicId: "Prompt_Design_Techniques_Introduction_Video-compressed_f2cixw",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196779/Prompt_Design_Techniques_Introduction_Video-compressed_f2cixw.mp4",
+    },
+    "t01-v02": {
+      publicId: "Prompt_Design_Techniques_Core_concepts_Video-compressed_y8zfly",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196779/Prompt_Design_Techniques_Core_concepts_Video-compressed_y8zfly.mp4",
+    },
+    "t01-v03": {
+      publicId: "Prompt_Design_Techniques_Hands-on_practice_Video-compressed_rfwf3p",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196781/Prompt_Design_Techniques_Hands-on_practice_Video-compressed_rfwf3p.mp4",
+    },
+    "t01-v04": {
+      publicId: "Prompt_Design_Techniques_Project_recap_Video-compressed_jsjy02",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196790/Prompt_Design_Techniques_Project_recap_Video-compressed_jsjy02.mp4",
+    },
+    "t02-v01": {
+      publicId: "Working_with_AI_Tools_Introduction_Video-compressed_yhq0ys",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196790/Working_with_AI_Tools_Introduction_Video-compressed_yhq0ys.mp4",
+    },
+    "t02-v02": {
+      publicId: "Working_with_AI_Tools_Core_concepts_Video-compressed_zeeiof",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196785/Working_with_AI_Tools_Core_concepts_Video-compressed_zeeiof.mp4",
+    },
+    "t02-v03": {
+      publicId: "Working_with_AI_Tools_Hands-on_practice_Video-compressed_qbx2wp",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196781/Working_with_AI_Tools_Hands-on_practice_Video-compressed_qbx2wp.mp4",
+    },
+    "t02-v04": {
+      publicId: "Working_with_AI_Tools_Project_recap_Video-compressed_zzpm0t",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196796/Working_with_AI_Tools_Project_recap_Video-compressed_zzpm0t.mp4",
+    },
+    "t03-v01": {
+      publicId: "Chain-of-Thought_Introduction_Video-compressed_zpionf",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196771/Chain-of-Thought_Introduction_Video-compressed_zpionf.mp4",
+    },
+    "t03-v02": {
+      publicId: "Chain-of-Thought_Core_concepts_Video-compressed_mlrhwa",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196764/Chain-of-Thought_Core_concepts_Video-compressed_mlrhwa.mp4",
+    },
+    "t03-v03": {
+      publicId: "Chain_of_Thought_Hands_on_practice_Video-compressed_xodrv7",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196753/Chain_of_Thought_Hands_on_practice_Video-compressed_xodrv7.mp4",
+    },
+    "t03-v04": {
+      publicId: "Chain-of-Thought_Project_recap_Video-compressed_mekxvi",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196770/Chain-of-Thought_Project_recap_Video-compressed_mekxvi.mp4",
+    },
+    "t04-v01": {
+      publicId: "Few-Shot_Prompting_Introduction_Video-compressed_hw0qby",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196768/Few-Shot_Prompting_Introduction_Video-compressed_hw0qby.mp4",
+    },
+    "t04-v02": {
+      publicId: "Few-Shot_Prompting_Core_concepts_video_resources-compressed_tpqcog",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196759/Few-Shot_Prompting_Core_concepts_video_resources-compressed_tpqcog.mp4",
+    },
+    "t04-v03": {
+      publicId: "Few-Shot_Prompting_Hands-on_practice_Video-compressed_upvh56",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196772/Few-Shot_Prompting_Hands-on_practice_Video-compressed_upvh56.mp4",
+    },
+    "t04-v04": {
+      publicId: "Few-Shot_Prompting_Project_recap_Video-compressed_ifcuzt",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196780/Few-Shot_Prompting_Project_recap_Video-compressed_ifcuzt.mp4",
+    },
+    "t05-v01": {
+      publicId: "Advanced_Use_Cases_Introduction_Video-compressed_cta33u",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196753/Advanced_Use_Cases_Introduction_Video-compressed_cta33u.mp4",
+    },
+    "t05-v02": {
+      publicId: "Advanced_Use_Cases_Core_concepts_Video-compressed_fzoavr",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196759/Advanced_Use_Cases_Core_concepts_Video-compressed_fzoavr.mp4",
+    },
+    "t05-v03": {
+      publicId: "Advanced_Use_Cases_Hands-on_practice_Video-compressed_jhn37x",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196765/Advanced_Use_Cases_Hands-on_practice_Video-compressed_jhn37x.mp4",
+    },
+    "t05-v04": {
+      publicId: "Advanced_Use_Cases_Project_recap_Video-compressed_iuqpsa",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196753/Advanced_Use_Cases_Project_recap_Video-compressed_iuqpsa.mp4",
+    },
+  },
 };
 
 export function catalogCourseId(slug) {
