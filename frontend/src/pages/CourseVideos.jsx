@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getBlogBySlug, isCareerGuide } from "@/data/courseBlogs";
 import {
+  catalogCourseId,
   catalogCourseProduct,
   flattenCurriculumLessons,
   getCourseCurriculum,
@@ -11,6 +12,8 @@ import { fetchCloudinaryStatus } from "@/config/cloudinary";
 import { courseFeeLabel } from "@/config/pricing";
 import { useCart } from "@/lib/CartContext";
 import { useAuth } from "@/lib/AuthContext";
+import LessonVideoActions from "@/components/learning/LessonVideoActions";
+import LessonQuizModal from "@/components/learning/LessonQuizModal";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -48,6 +51,8 @@ export default function CourseVideos() {
   }, [curriculum]);
 
   const [activeVideoId, setActiveVideoId] = useState(null);
+  const [quizVideo, setQuizVideo] = useState(null);
+
   const activeVideo = useMemo(() => {
     if (!curriculum?.topics) return previewVideo;
     if (activeVideoId) {
@@ -70,6 +75,15 @@ export default function CourseVideos() {
     navigate("/Checkout");
   };
 
+  const goLearning = () => {
+    const id = product?.id || catalogCourseId(slug);
+    if (!isAuthenticated) {
+      navigate(`/login?next=${encodeURIComponent(`/CourseLearning?id=${id}`)}`);
+      return;
+    }
+    navigate(`/CourseLearning?id=${encodeURIComponent(id)}`);
+  };
+
   const onSelectVideo = (video) => {
     if (!video?.url) return;
     if (video.isFreePreview) {
@@ -77,6 +91,28 @@ export default function CourseVideos() {
       return;
     }
     enroll();
+  };
+
+  const openGuide = (video) => {
+    if (video?.guidePdfUrl) {
+      window.open(video.guidePdfUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+    window.alert("PDF guide for this video will be available soon.");
+  };
+
+  const openQuiz = (video) => {
+    if (!video) return;
+    if (video.isFreePreview) {
+      setQuizVideo(video);
+      return;
+    }
+    // Full quiz unlock path lives in the enrolled player
+    if (!isAuthenticated) {
+      enroll();
+      return;
+    }
+    goLearning();
   };
 
   if (!post || careerGuide || !curriculum) {
@@ -115,7 +151,8 @@ export default function CourseVideos() {
             {post.title} videos
           </h1>
           <p className="text-sm max-w-2xl mb-6" style={{ color: "#94a3b8" }}>
-            Watch the free preview below. The remaining lessons unlock after you enroll in this course.
+            Watch the free preview below. Use PDF guide and quiz under each video. Full unlock progress is tracked after
+            you enroll and open the course player.
           </p>
           <div className="flex flex-wrap gap-3">
             <button
@@ -129,6 +166,18 @@ export default function CourseVideos() {
             >
               <ShoppingCart className="w-4 h-4" />
               Enroll now · {courseFeeLabel(product)}
+            </button>
+            <button
+              type="button"
+              onClick={goLearning}
+              className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl text-sm font-semibold"
+              style={{
+                background: "rgba(255,255,255,0.05)",
+                border: "1px solid rgba(167,139,250,0.35)",
+                color: "#c4b5fd",
+              }}
+            >
+              Open course player
             </button>
             <span
               className="inline-flex items-center gap-2 min-h-11 px-4 rounded-xl text-xs font-medium"
@@ -174,6 +223,13 @@ export default function CourseVideos() {
                 Your browser does not support this video.
               </video>
             </div>
+            <div className="px-5 py-4">
+              <LessonVideoActions
+                hasGuide={Boolean(activeVideo.guidePdfUrl)}
+                onOpenGuide={() => openGuide(activeVideo)}
+                onOpenQuiz={() => openQuiz(activeVideo)}
+              />
+            </div>
           </section>
         ) : null}
 
@@ -203,15 +259,12 @@ export default function CourseVideos() {
                 const isActive = activeVideo?.id === video.id;
                 const canPlayNow = hasLink && video.isFreePreview;
                 return (
-                  <li key={video.id}>
+                  <li key={video.id} className="px-5 py-3.5 space-y-3" style={{ background: isActive ? "rgba(52,211,153,0.05)" : "transparent" }}>
                     <button
                       type="button"
                       onClick={() => onSelectVideo(video)}
                       disabled={!hasLink}
-                      className="w-full px-5 py-3.5 flex items-center gap-3 text-left transition-colors disabled:cursor-not-allowed"
-                      style={{
-                        background: isActive ? "rgba(52,211,153,0.08)" : "transparent",
-                      }}
+                      className="w-full flex items-center gap-3 text-left transition-colors disabled:cursor-not-allowed"
                     >
                       <div
                         className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
@@ -237,7 +290,7 @@ export default function CourseVideos() {
                           {canPlayNow
                             ? "Free preview — tap to play"
                             : hasLink
-                              ? "Uploaded · enroll to unlock"
+                              ? "Uploaded · enroll to unlock playback"
                               : "Coming soon"}
                         </p>
                       </div>
@@ -260,6 +313,14 @@ export default function CourseVideos() {
                         </span>
                       ) : null}
                     </button>
+                    {hasLink ? (
+                      <LessonVideoActions
+                        hasGuide={Boolean(video.guidePdfUrl)}
+                        quizLabel={video.isFreePreview ? "Attempt quiz" : "Attempt quiz (enroll)"}
+                        onOpenGuide={() => openGuide(video)}
+                        onOpenQuiz={() => openQuiz(video)}
+                      />
+                    ) : null}
                   </li>
                 );
               })}
@@ -291,6 +352,24 @@ export default function CourseVideos() {
           </button>
         </div>
       </div>
+
+      <LessonQuizModal
+        open={Boolean(quizVideo)}
+        lesson={
+          quizVideo
+            ? {
+                ...quizVideo,
+                module_title: quizVideo.title?.split("—")[0]?.trim() || post.title,
+              }
+            : null
+        }
+        courseSlug={slug}
+        submitting={false}
+        onClose={() => setQuizVideo(null)}
+        onSubmitScore={async () => {
+          /* Preview quiz is practice-only on this page; progress saves in CourseLearning after enroll. */
+        }}
+      />
     </div>
   );
 }

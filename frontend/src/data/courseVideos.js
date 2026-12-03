@@ -485,6 +485,7 @@ function buildCurriculum({ slug, title, modules, image, category, categoryId, in
         publicId: resolvedPublicId,
         url,
         ready,
+        guidePdfUrl: guidePdfForLesson(slug, videoKey),
         isFreePreview: ti === 0 && vi === 0,
         order: ti * 4 + vi + 1,
       };

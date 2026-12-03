@@ -9,6 +9,7 @@ import VideoPlayer from "../components/learning/VideoPlayer";
 import LessonInfo from "../components/learning/LessonInfo";
 import LessonQuizModal from "../components/learning/LessonQuizModal";
 import CapstoneUpload from "../components/learning/CapstoneUpload";
+import LessonVideoActions from "../components/learning/LessonVideoActions";
 import { fetchCloudinaryStatus } from "@/config/cloudinary";
 import {
   curriculumModules,
@@ -295,7 +296,17 @@ export default function CourseLearning() {
             />
             <div className="flex-1 flex flex-col overflow-y-auto min-w-0">
               <VideoPlayer lesson={activeLesson} videoTimeRef={videoTimeRef} />
-              <div className="px-6 pt-4">
+              <div className="px-6 pt-4 space-y-4">
+                <LessonVideoActions
+                  hasGuide={Boolean(activeLesson.guidePdfUrl)}
+                  quizLabel={
+                    activeLesson.quizPassed
+                      ? `Quiz passed (${activeLesson.quizScore ?? 80}%)`
+                      : "Attempt quiz"
+                  }
+                  onOpenGuide={openGuide}
+                  onOpenQuiz={() => setQuizOpen(true)}
+                />
                 {activeModule ? (
                   <CapstoneUpload
                     module={activeModule}
