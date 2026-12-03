@@ -1,7 +1,13 @@
 /**
- * Builds a 5-question MCQ bank for a lesson. Replace/extend later with authored banks.
+ * Builds an MCQ bank for a lesson. Authored banks win over generated templates.
  * Pass mark is enforced in the API at 80%.
  */
+import { AI_FUNDAMENTALS_QUIZZES } from "./aiFundamentalsQuizzes";
+
+/** { [courseSlug]: { [lessonKey]: Question[] } } */
+export const COURSE_QUIZ_OVERRIDES = {
+  "artificial-intelligence-fundamentals": AI_FUNDAMENTALS_QUIZZES,
+};
 
 function hashSeed(str) {
   let h = 0;
@@ -37,6 +43,16 @@ function shuffleOptions(seed, options) {
  * @returns {{ id: string, question: string, options: string[], correctIndex: number }[]}
  */
 export function buildLessonQuiz({ courseSlug, lessonKey, lessonTitle, moduleTitle }) {
+  const authored = COURSE_QUIZ_OVERRIDES[courseSlug]?.[lessonKey];
+  if (Array.isArray(authored) && authored.length) {
+    return authored.map((item) => ({
+      id: item.id,
+      question: item.question,
+      options: [...item.options],
+      correctIndex: item.correctIndex,
+    }));
+  }
+
   const title = String(lessonTitle || "this lesson").trim();
   const moduleName = String(moduleTitle || title.split("—")[0] || "this module").trim();
   const topic = title.includes("—") ? title.split("—").pop().trim() : title;

@@ -35,6 +35,7 @@ function catalogBundle(course, cloudName) {
     module_title: l.module_title,
     moduleOrder: l.moduleOrder,
     guidePdfUrl: l.guidePdfUrl || "",
+    quizPdfUrl: l.quizPdfUrl || "",
     quizPassed: false,
     quizScore: null,
     locked: false,
@@ -299,6 +300,7 @@ export default function CourseLearning() {
               <div className="px-6 pt-4 space-y-4">
                 <LessonVideoActions
                   hasGuide={Boolean(activeLesson.guidePdfUrl)}
+                  quizPdfUrl={activeLesson.quizPdfUrl || ""}
                   quizLabel={
                     activeLesson.quizPassed
                       ? `Quiz passed (${activeLesson.quizScore ?? 80}%)`

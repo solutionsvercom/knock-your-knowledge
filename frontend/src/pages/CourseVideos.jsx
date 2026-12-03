@@ -226,6 +226,7 @@ export default function CourseVideos() {
             <div className="px-5 py-4">
               <LessonVideoActions
                 hasGuide={Boolean(activeVideo.guidePdfUrl)}
+                quizPdfUrl={activeVideo.quizPdfUrl || ""}
                 onOpenGuide={() => openGuide(activeVideo)}
                 onOpenQuiz={() => openQuiz(activeVideo)}
               />
@@ -316,6 +317,7 @@ export default function CourseVideos() {
                     {hasLink ? (
                       <LessonVideoActions
                         hasGuide={Boolean(video.guidePdfUrl)}
+                        quizPdfUrl={video.quizPdfUrl || ""}
                         quizLabel={video.isFreePreview ? "Attempt quiz" : "Attempt quiz (enroll)"}
                         onOpenGuide={() => openGuide(video)}
                         onOpenQuiz={() => openQuiz(video)}

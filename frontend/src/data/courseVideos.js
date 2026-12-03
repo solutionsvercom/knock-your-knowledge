@@ -6,7 +6,7 @@
 import { COURSE_BLOGS, isCareerGuide, slugifyTitle } from "./courseBlogs";
 import { cloudinaryVideoUrl, optimizeCloudinaryVideoUrl } from "@/config/cloudinary";
 import { courseUnitPrice } from "@/config/pricing";
-import { guidePdfForLesson } from "./courseGuides";
+import { guidePdfForLesson, quizPdfForLesson } from "./courseGuides";
 
 const LESSON_LABELS = [
   "Introduction",
@@ -486,6 +486,7 @@ function buildCurriculum({ slug, title, modules, image, category, categoryId, in
         url,
         ready,
         guidePdfUrl: guidePdfForLesson(slug, videoKey),
+        quizPdfUrl: quizPdfForLesson(slug, videoKey),
         isFreePreview: ti === 0 && vi === 0,
         order: ti * 4 + vi + 1,
       };
@@ -533,6 +534,7 @@ export function flattenCurriculumLessons(curriculum) {
       module_title: topic.title,
       moduleOrder: topicIndex + 1,
       guidePdfUrl: guidePdfForLesson(slug, v.key) || v.guidePdfUrl || "",
+      quizPdfUrl: quizPdfForLesson(slug, v.key) || v.quizPdfUrl || "",
       videoUrl: v.ready ? v.url : "",
       video_url: v.ready ? v.url : "",
       duration: `${v.durationMins} min`,
