@@ -3,6 +3,28 @@
  * Shape: { [courseSlug]: { "t01-v01": "https://…pdf" | "/path.pdf", … } }
  */
 export const COURSE_GUIDE_PDF_OVERRIDES = {
+  "mern-stack-development": {
+    "t01-v01": "/course-guides/mern-stack-development/t01-v01-guide.pdf",
+    "t01-v02": "/course-guides/mern-stack-development/t01-v02-guide.pdf",
+    "t01-v03": "/course-guides/mern-stack-development/t01-v03-guide.pdf",
+    "t01-v04": "/course-guides/mern-stack-development/t01-v04-guide.pdf",
+    "t02-v01": "/course-guides/mern-stack-development/t02-v01-guide.pdf",
+    "t02-v02": "/course-guides/mern-stack-development/t02-v02-guide.pdf",
+    "t02-v03": "/course-guides/mern-stack-development/t02-v03-guide.pdf",
+    "t02-v04": "/course-guides/mern-stack-development/t02-v04-guide.pdf",
+    "t03-v01": "/course-guides/mern-stack-development/t03-v01-guide.pdf",
+    "t03-v02": "/course-guides/mern-stack-development/t03-v02-guide.pdf",
+    "t03-v03": "/course-guides/mern-stack-development/t03-v03-guide.pdf",
+    "t03-v04": "/course-guides/mern-stack-development/t03-v04-guide.pdf",
+    "t04-v01": "/course-guides/mern-stack-development/t04-v01-guide.pdf",
+    "t04-v02": "/course-guides/mern-stack-development/t04-v02-guide.pdf",
+    "t04-v03": "/course-guides/mern-stack-development/t04-v03-guide.pdf",
+    "t04-v04": "/course-guides/mern-stack-development/t04-v04-guide.pdf",
+    "t05-v01": "/course-guides/mern-stack-development/t05-v01-guide.pdf",
+    "t05-v02": "/course-guides/mern-stack-development/t05-v02-guide.pdf",
+    "t05-v03": "/course-guides/mern-stack-development/t05-v03-guide.pdf",
+    "t05-v04": "/course-guides/mern-stack-development/t05-v04-guide.pdf",
+  },
   "data-science": {
     "t01-v01": "/course-guides/data-science/t01-v01-guide.pdf",
     "t01-v02": "/course-guides/data-science/t01-v02-guide.pdf",
@@ -95,6 +117,28 @@ export const COURSE_GUIDE_PDF_OVERRIDES = {
 
 /** Optional downloadable quiz PDF (practice sheet), separate from the interactive quiz UI. */
 export const COURSE_QUIZ_PDF_OVERRIDES = {
+  "mern-stack-development": {
+    "t01-v01": "/course-guides/mern-stack-development/t01-v01-quiz.pdf",
+    "t01-v02": "/course-guides/mern-stack-development/t01-v02-quiz.pdf",
+    "t01-v03": "/course-guides/mern-stack-development/t01-v03-quiz.pdf",
+    "t01-v04": "/course-guides/mern-stack-development/t01-v04-quiz.pdf",
+    "t02-v01": "/course-guides/mern-stack-development/t02-v01-quiz.pdf",
+    "t02-v02": "/course-guides/mern-stack-development/t02-v02-quiz.pdf",
+    "t02-v03": "/course-guides/mern-stack-development/t02-v03-quiz.pdf",
+    "t02-v04": "/course-guides/mern-stack-development/t02-v04-quiz.pdf",
+    "t03-v01": "/course-guides/mern-stack-development/t03-v01-quiz.pdf",
+    "t03-v02": "/course-guides/mern-stack-development/t03-v02-quiz.pdf",
+    "t03-v03": "/course-guides/mern-stack-development/t03-v03-quiz.pdf",
+    "t03-v04": "/course-guides/mern-stack-development/t03-v04-quiz.pdf",
+    "t04-v01": "/course-guides/mern-stack-development/t04-v01-quiz.pdf",
+    "t04-v02": "/course-guides/mern-stack-development/t04-v02-quiz.pdf",
+    "t04-v03": "/course-guides/mern-stack-development/t04-v03-quiz.pdf",
+    "t04-v04": "/course-guides/mern-stack-development/t04-v04-quiz.pdf",
+    "t05-v01": "/course-guides/mern-stack-development/t05-v01-quiz.pdf",
+    "t05-v02": "/course-guides/mern-stack-development/t05-v02-quiz.pdf",
+    "t05-v03": "/course-guides/mern-stack-development/t05-v03-quiz.pdf",
+    "t05-v04": "/course-guides/mern-stack-development/t05-v04-quiz.pdf",
+  },
   "data-science": {
     "t01-v01": "/course-guides/data-science/t01-v01-quiz.pdf",
     "t01-v02": "/course-guides/data-science/t01-v02-quiz.pdf",
