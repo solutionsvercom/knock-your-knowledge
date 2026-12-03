@@ -11,6 +11,7 @@ import { SQL_FOR_DATA_ANALYSIS_QUIZZES } from "./sqlForDataAnalysisQuizzes";
 import { PYTHON_FOR_ANALYTICS_QUIZZES } from "./pythonForAnalyticsQuizzes";
 import { POWER_BI_DASHBOARDING_QUIZZES } from "./powerBiDashboardingQuizzes";
 import { TABLEAU_VISUALIZATION_QUIZZES } from "./tableauVisualizationQuizzes";
+import { JIRA_FOR_PROJECT_MANAGEMENT_QUIZZES } from "./jiraForProjectManagementQuizzes";
 
 /** { [courseSlug]: { [lessonKey]: Question[] } } */
 export const COURSE_QUIZ_OVERRIDES = {
@@ -23,6 +24,7 @@ export const COURSE_QUIZ_OVERRIDES = {
   "python-for-analytics": PYTHON_FOR_ANALYTICS_QUIZZES,
   "power-bi-dashboarding": POWER_BI_DASHBOARDING_QUIZZES,
   "tableau-visualization": TABLEAU_VISUALIZATION_QUIZZES,
+  "jira-for-project-management": JIRA_FOR_PROJECT_MANAGEMENT_QUIZZES,
 };
 
 function hashSeed(str) {
