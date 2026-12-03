@@ -1,15 +1,38 @@
 import React from "react";
-import { FileText, HelpCircle, Download } from "lucide-react";
+import { FileText, HelpCircle, Download, Lock } from "lucide-react";
 
 /** PDF guide + Attempt quiz buttons shown directly under a course video. */
 export default function LessonVideoActions({
   hasGuide,
   quizPdfUrl = "",
   quizLabel = "Attempt quiz",
+  locked = false,
+  lockedHint = "Enroll to unlock",
   onOpenGuide,
   onOpenQuiz,
+  onLockedClick,
   className = "",
 }) {
+  if (locked) {
+    return (
+      <div className={`flex flex-wrap gap-3 ${className}`}>
+        <button
+          type="button"
+          onClick={onLockedClick}
+          className="inline-flex items-center gap-2 min-h-11 px-4 py-2.5 rounded-xl text-sm font-semibold"
+          style={{
+            background: "rgba(255,255,255,0.04)",
+            border: "1px solid rgba(255,255,255,0.1)",
+            color: "#94a3b8",
+          }}
+        >
+          <Lock className="w-4 h-4" />
+          {lockedHint}
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
       <button

@@ -11,6 +11,8 @@ export default function LessonQuizModal({
   onClose,
   onSubmitScore,
   submitting,
+  quizAttempts = 0,
+  quizPdfUnlocked = false,
 }) {
   const questions = useMemo(() => {
     if (!lesson) return [];
@@ -107,7 +109,9 @@ export default function LessonQuizModal({
                 <p className="text-xs mt-1" style={{ color: "#94a3b8" }}>
                   {passed
                     ? "Passed — next video unlocked."
-                    : `Need ${PASS_PCT}% to unlock the next video. Review the lesson and try again.`}
+                    : quizPdfUnlocked || quizAttempts + 1 >= 3
+                      ? `Need ${PASS_PCT}% to unlock the next video. Quiz PDF is now available under the video for your next attempt.`
+                      : `Need ${PASS_PCT}% to unlock the next video. After 3 failed attempts, a Quiz PDF unlocks under the video.`}
                 </p>
               </div>
             </div>

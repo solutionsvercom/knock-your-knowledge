@@ -94,6 +94,10 @@ export default function CourseVideos() {
   };
 
   const openGuide = (video) => {
+    if (!video?.isFreePreview) {
+      enroll();
+      return;
+    }
     if (video?.guidePdfUrl) {
       window.open(video.guidePdfUrl, "_blank", "noopener,noreferrer");
       return;
@@ -107,12 +111,7 @@ export default function CourseVideos() {
       setQuizVideo(video);
       return;
     }
-    // Full quiz unlock path lives in the enrolled player
-    if (!isAuthenticated) {
-      enroll();
-      return;
-    }
-    goLearning();
+    enroll();
   };
 
   if (!post || careerGuide || !curriculum) {
@@ -151,8 +150,8 @@ export default function CourseVideos() {
             {post.title} videos
           </h1>
           <p className="text-sm max-w-2xl mb-6" style={{ color: "#94a3b8" }}>
-            Watch the free preview below. Use PDF guide and quiz under each video. Full unlock progress is tracked after
-            you enroll and open the course player.
+            Watch the free first video with its PDF guide and practice quiz. Every other video and resource stays locked
+            until you enroll — progress and quiz unlocks are tracked in the course player.
           </p>
           <div className="flex flex-wrap gap-3">
             <button
@@ -226,7 +225,7 @@ export default function CourseVideos() {
             <div className="px-5 py-4">
               <LessonVideoActions
                 hasGuide={Boolean(activeVideo.guidePdfUrl)}
-                quizPdfUrl={activeVideo.quizPdfUrl || ""}
+                quizPdfUrl=""
                 onOpenGuide={() => openGuide(activeVideo)}
                 onOpenQuiz={() => openQuiz(activeVideo)}
               />
@@ -316,9 +315,12 @@ export default function CourseVideos() {
                     </button>
                     {hasLink ? (
                       <LessonVideoActions
+                        locked={!video.isFreePreview}
+                        lockedHint="Enroll to unlock video, PDF & quiz"
                         hasGuide={Boolean(video.guidePdfUrl)}
-                        quizPdfUrl={video.quizPdfUrl || ""}
-                        quizLabel={video.isFreePreview ? "Attempt quiz" : "Attempt quiz (enroll)"}
+                        quizPdfUrl=""
+                        quizLabel="Attempt quiz"
+                        onLockedClick={enroll}
                         onOpenGuide={() => openGuide(video)}
                         onOpenQuiz={() => openQuiz(video)}
                       />

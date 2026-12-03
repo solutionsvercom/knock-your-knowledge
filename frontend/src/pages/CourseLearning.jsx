@@ -38,6 +38,7 @@ function catalogBundle(course, cloudName) {
     quizPdfUrl: l.quizPdfUrl || "",
     quizPassed: false,
     quizScore: null,
+    quizAttempts: 0,
     locked: false,
   }));
   return {
@@ -47,6 +48,9 @@ function catalogBundle(course, cloudName) {
     title: curriculum?.title || course?.title || "Course",
   };
 }
+
+/** Quiz PDF unlocks only after 3 failed attempts (shown for the 4th try). */
+const QUIZ_PDF_AFTER_FAILED_ATTEMPTS = 3;
 
 function buildLessonsFromApi(lessonRows, course, cloudName) {
   const catalog = catalogBundle(course, cloudName);
@@ -67,8 +71,10 @@ function buildLessonsFromApi(lessonRows, course, cloudName) {
         module_title: l.module_title || "Module",
         moduleOrder: Math.floor(i / 4) + 1,
         guidePdfUrl: "",
+        quizPdfUrl: "",
         quizPassed: false,
         quizScore: null,
+        quizAttempts: 0,
         locked: false,
       })),
     };
@@ -81,10 +87,15 @@ function applyProgress(baseLessons, progress) {
   const withFlags = baseLessons.map((lesson) => {
     const row = byKey.get(lesson.key) || byKey.get(lesson.id);
     const quizPassed = Boolean(row?.quizPassed);
+    const quizAttempts = Number(row?.attempts) || 0;
+    const quizPdfUnlocked =
+      !quizPassed && quizAttempts >= QUIZ_PDF_AFTER_FAILED_ATTEMPTS && Boolean(lesson.quizPdfUrl);
     return {
       ...lesson,
       quizPassed,
       quizScore: row?.quizScore ?? null,
+      quizAttempts,
+      quizPdfUnlocked,
       completed: quizPassed,
     };
   });
@@ -300,7 +311,7 @@ export default function CourseLearning() {
               <div className="px-6 pt-4 space-y-4">
                 <LessonVideoActions
                   hasGuide={Boolean(activeLesson.guidePdfUrl)}
-                  quizPdfUrl={activeLesson.quizPdfUrl || ""}
+                  quizPdfUrl={activeLesson.quizPdfUnlocked ? activeLesson.quizPdfUrl : ""}
                   quizLabel={
                     activeLesson.quizPassed
                       ? `Quiz passed (${activeLesson.quizScore ?? 80}%)`
@@ -339,6 +350,8 @@ export default function CourseLearning() {
         lesson={activeLesson}
         courseSlug={courseSlug}
         submitting={quizSaving}
+        quizAttempts={activeLesson?.quizAttempts || 0}
+        quizPdfUnlocked={Boolean(activeLesson?.quizPdfUnlocked)}
         onClose={() => setQuizOpen(false)}
         onSubmitScore={submitQuizScore}
       />

@@ -140,7 +140,10 @@ router.post("/quiz/submit", requireAuth, async (req, res) => {
     if (!courseId || !lessonKey || scorePct == null) {
       return res.status(400).json({ message: "courseId, lessonKey, and scorePct are required." });
     }
-    const quizPassed = scorePct >= QUIZ_PASS_PCT;
+    const existing = await LessonProgress.findOne({ studentEmail, courseId, lessonKey }).lean();
+    const thisPass = scorePct >= QUIZ_PASS_PCT;
+    const quizPassed = Boolean(existing?.quizPassed) || thisPass;
+    const bestScore = Math.max(Number(existing?.quizScore) || 0, scorePct);
 
     const row = await LessonProgress.findOneAndUpdate(
       { studentEmail, courseId, lessonKey },
@@ -149,7 +152,7 @@ router.post("/quiz/submit", requireAuth, async (req, res) => {
           courseSlug: String(req.body?.courseSlug || "").trim(),
           lessonTitle: String(req.body?.lessonTitle || "").trim(),
           moduleKey: String(req.body?.moduleKey || "").trim(),
-          quizScore: scorePct,
+          quizScore: bestScore,
           quizPassed,
           lastAttemptAt: new Date(),
         },
@@ -164,6 +167,7 @@ router.post("/quiz/submit", requireAuth, async (req, res) => {
       quizScore: row.quizScore,
       attempts: row.attempts,
       passPct: QUIZ_PASS_PCT,
+      quizPdfUnlocked: !row.quizPassed && Number(row.attempts) >= 3,
     });
   } catch (err) {
     console.error("[API] POST /api/learning/quiz/submit", err);
