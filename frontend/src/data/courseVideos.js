@@ -354,6 +354,88 @@ export const COURSE_VIDEO_OVERRIDES = {
       url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196753/Advanced_Use_Cases_Project_recap_Video-compressed_iuqpsa.mp4",
     },
   },
+  "8-best-ai-tools-for-productivity": {
+    "t01-v01": {
+      publicId: "Introduction_to_AI_Tools_Introduction_Video-compressed_kpvlvt",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196443/Introduction_to_AI_Tools_Introduction_Video-compressed_kpvlvt.mp4",
+    },
+    "t01-v02": {
+      publicId: "Introduction_to_AI_Tools_Core_concepts_video-compressed_wps6om",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196441/Introduction_to_AI_Tools_Core_concepts_video-compressed_wps6om.mp4",
+    },
+    "t01-v03": {
+      publicId: "Introduction_to_AI_Tools_Hands-on_practice_Video-compressed_xm7mno",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196447/Introduction_to_AI_Tools_Hands-on_practice_Video-compressed_xm7mno.mp4",
+    },
+    "t01-v04": {
+      publicId: "Introduction_to_AI_Tools_Project_recap_video-compressed_wpgpxo",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196443/Introduction_to_AI_Tools_Project_recap_video-compressed_wpgpxo.mp4",
+    },
+    "t02-v01": {
+      publicId: "Image_Video_AI_Introduction_Video-compressed_kymchx",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196431/Image_Video_AI_Introduction_Video-compressed_kymchx.mp4",
+    },
+    "t02-v02": {
+      publicId: "Image_Video_AI_Core_concepts_Video-compressed_r3dxrh",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196445/Image_Video_AI_Core_concepts_Video-compressed_r3dxrh.mp4",
+    },
+    "t02-v03": {
+      publicId: "Image_Video_AI_Hands-on_practice_Video-compressed_wt6rpg",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196432/Image_Video_AI_Hands-on_practice_Video-compressed_wt6rpg.mp4",
+    },
+    "t02-v04": {
+      publicId: "Image_Video_AI_Project_recap_Video-compressed_wouu3r",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196439/Image_Video_AI_Project_recap_Video-compressed_wouu3r.mp4",
+    },
+    "t03-v01": {
+      publicId: "Writing_Research_AI_Introduction_Video-compressed_zrejju",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196462/Writing_Research_AI_Introduction_Video-compressed_zrejju.mp4",
+    },
+    "t03-v02": {
+      publicId: "Writing_Research_AI_Core_concepts_Video-compressed_jsmofv",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196452/Writing_Research_AI_Core_concepts_Video-compressed_jsmofv.mp4",
+    },
+    "t03-v03": {
+      publicId: "Writing_Research_AI_Hands-on_practice_Video-compressed_a4sidj",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196468/Writing_Research_AI_Hands-on_practice_Video-compressed_a4sidj.mp4",
+    },
+    "t03-v04": {
+      publicId: "Writing_Research_AI_Project_recap_Video-compressed_t4pfqp",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196462/Writing_Research_AI_Project_recap_Video-compressed_t4pfqp.mp4",
+    },
+    "t04-v01": {
+      publicId: "Coding_Assistants_Introduction_Video-compressed_gjtaiu",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196451/Coding_Assistants_Introduction_Video-compressed_gjtaiu.mp4",
+    },
+    "t04-v02": {
+      publicId: "Coding_Assistants_Core_concepts_Video-compressed_wmwpow",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196433/Coding_Assistants_Core_concepts_Video-compressed_wmwpow.mp4",
+    },
+    "t04-v03": {
+      publicId: "Coding_Assistants_Hands-on_practice_Video-compressed_dc5msg",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196435/Coding_Assistants_Hands-on_practice_Video-compressed_dc5msg.mp4",
+    },
+    "t04-v04": {
+      publicId: "Coding_Assistants_Project_recap_Video-compressed_zlhkf5",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196442/Coding_Assistants_Project_recap_Video-compressed_zlhkf5.mp4",
+    },
+    "t05-v01": {
+      publicId: "Workflow_Automation_Introduction_video-compressed_hv5stp",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196454/Workflow_Automation_Introduction_video-compressed_hv5stp.mp4",
+    },
+    "t05-v02": {
+      publicId: "Workflow_Automation_Core_concepts_Video-compressed_owm4w1",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196456/Workflow_Automation_Core_concepts_Video-compressed_owm4w1.mp4",
+    },
+    "t05-v03": {
+      publicId: "Workflow_Automation_Hands-on_practice_Video-compressed_kmfk5g",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196452/Workflow_Automation_Hands-on_practice_Video-compressed_kmfk5g.mp4",
+    },
+    "t05-v04": {
+      publicId: "Workflow_Automation_Project_recap_Video-compressed_zewd0c",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796196464/Workflow_Automation_Project_recap_Video-compressed_zewd0c.mp4",
+    },
+  },
 };
 
 export function catalogCourseId(slug) {
