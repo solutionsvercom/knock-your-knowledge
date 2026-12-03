@@ -9,6 +9,7 @@ import { DATA_SCIENCE_QUIZZES } from "./dataScienceQuizzes";
 import { MERN_STACK_QUIZZES } from "./mernStackQuizzes";
 import { SQL_FOR_DATA_ANALYSIS_QUIZZES } from "./sqlForDataAnalysisQuizzes";
 import { PYTHON_FOR_ANALYTICS_QUIZZES } from "./pythonForAnalyticsQuizzes";
+import { POWER_BI_DASHBOARDING_QUIZZES } from "./powerBiDashboardingQuizzes";
 
 /** { [courseSlug]: { [lessonKey]: Question[] } } */
 export const COURSE_QUIZ_OVERRIDES = {
@@ -19,6 +20,7 @@ export const COURSE_QUIZ_OVERRIDES = {
   "mern-stack-development": MERN_STACK_QUIZZES,
   "sql-for-data-analysis": SQL_FOR_DATA_ANALYSIS_QUIZZES,
   "python-for-analytics": PYTHON_FOR_ANALYTICS_QUIZZES,
+  "power-bi-dashboarding": POWER_BI_DASHBOARDING_QUIZZES,
 };
 
 function hashSeed(str) {
