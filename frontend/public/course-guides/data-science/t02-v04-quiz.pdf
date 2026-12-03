@@ -1,0 +1,114 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2297 >>
+stream
+BT
+/F1 10 Tf
+14 TL
+50 770 Td (EDA - Project & Recap \(Practice Quiz & Answer Key\)) Tj
+0 -14 Td (Assessment: 10 Questions from the Capstone EDA & Portfolio Defense study guide) Tj
+0 -14 Td () Tj
+0 -14 Td (Question 1: How many primary phases does the standard end-to-end capstone EDA workflow follow?) Tj
+0 -14 Td (A\) Three) Tj
+0 -14 Td (B\) Four) Tj
+0 -14 Td (C\) Six) Tj
+0 -14 Td (D\) Ten) Tj
+0 -14 Td () Tj
+0 -14 Td (Question 2: Which phase sets clear analytical goals, research questions, and business KPIs?) Tj
+0 -14 Td (A\) Data Ingestion & Audit) Tj
+0 -14 Td (B\) Problem Definition & Domain Framing) Tj
+0 -14 Td (C\) Feature Engineering & Modeling Prep) Tj
+0 -14 Td (D\) Exploratory Analysis & Visualization) Tj
+0 -14 Td () Tj
+0 -14 Td (Question 3: What does the Data Ingestion & Audit phase primarily involve?) Tj
+0 -14 Td (A\) Deploying models to production APIs) Tj
+0 -14 Td (B\) Reading structured/unstructured sources and inspecting shapes, types, and health metrics) Tj
+0 -14 Td (C\) Writing marketing copy for stakeholders) Tj
+0 -14 Td (D\) Training deep neural networks only) Tj
+0 -14 Td () Tj
+0 -14 Td (Question 4: Univariate profiling analyzes single-variable distributions using which tools?) Tj
+0 -14 Td (A\) Only SQL foreign keys) Tj
+0 -14 Td (B\) Histograms, box plots, and summary statistics \(mean, median, IQR, skewness\)) Tj
+0 -14 Td (C\) Production A/B test dashboards exclusively) Tj
+0 -14 Td (D\) Encrypted binary file dumps) Tj
+0 -14 Td () Tj
+0 -14 Td (Question 5: Bivariate and multivariate checks typically use which visualization approaches?) Tj
+0 -14 Td (A\) Pie charts of file sizes only) Tj
+0 -14 Td (B\) Feature interactions via scatter plots and correlation heatmaps) Tj
+0 -14 Td (C\) Unlabeled 3D animations with no axes) Tj
+0 -14 Td (D\) Single-cell Excel comments) Tj
+0 -14 Td () Tj
+0 -14 Td (Question 6: Which missingness patterns should be evaluated when choosing drop vs imputation?) Tj
+0 -14 Td (A\) HTTP, HTTPS, FTP) Tj
+0 -14 Td (B\) MCAR, MAR, MNAR) Tj
+0 -14 Td (C\) FIFO, LIFO, FILO) Tj
+0 -14 Td (D\) PNG, JPEG, SVG) Tj
+0 -14 Td () Tj
+0 -14 Td (Question 7: What outlier assessment methods does the recap guide specify?) Tj
+0 -14 Td (A\) Alphabetical sort order only) Tj
+0 -14 Td (B\) The IQR rule \(Q1 - 1.5*IQR to Q3 + 1.5*IQR\) and Z-scores) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1289 >>
+stream
+BT
+/F1 10 Tf
+14 TL
+50 770 Td (C\) Random row deletion without rules) Tj
+0 -14 Td (D\) Removing the mode of every column) Tj
+0 -14 Td () Tj
+0 -14 Td (Question 8: Which transforms normalize right-skewed variables prior to modeling?) Tj
+0 -14 Td (A\) One-hot encoding only) Tj
+0 -14 Td (B\) Log or Box-Cox transforms) Tj
+0 -14 Td (C\) Alphabetical column renaming) Tj
+0 -14 Td (D\) Random shuffling exclusively) Tj
+0 -14 Td () Tj
+0 -14 Td (Question 9: What does the Synthesis & Portfolio Presentation phase emphasize?) Tj
+0 -14 Td (A\) Deleting all notebooks after the analysis) Tj
+0 -14 Td (B\) Translating visual and statistical evidence into actionable business insights) Tj
+0 -14 Td (C\) Hiding all chart titles and axis labels) Tj
+0 -14 Td (D\) Storing raw credentials inside the repository) Tj
+0 -14 Td () Tj
+0 -14 Td (Question 10: Which reproducibility assets should a portfolio EDA project provide?) Tj
+0 -14 Td (A\) Screenshots only with no runnable code) Tj
+0 -14 Td (B\) Clean README documentation, requirements.txt, and runnable Jupyter notebooks) Tj
+0 -14 Td (C\) Hardcoded absolute paths to one private laptop) Tj
+0 -14 Td (D\) Password-protected binaries without source notebooks) Tj
+0 -14 Td () Tj
+0 -14 Td (Answer Key: 1.C  2.B  3.B  4.B  5.B  6.B  7.B  8.B  9.B  10.B) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000323 00000 n 
+0000002672 00000 n 
+0000002798 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+4139
+%%EOF

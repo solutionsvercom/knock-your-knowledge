@@ -5,12 +5,14 @@
 import { AI_FUNDAMENTALS_QUIZZES } from "./aiFundamentalsQuizzes";
 import { PROMPT_ENGINEERING_QUIZZES } from "./promptEngineeringQuizzes";
 import { AI_TOOLS_PRODUCTIVITY_QUIZZES } from "./aiToolsProductivityQuizzes";
+import { DATA_SCIENCE_QUIZZES } from "./dataScienceQuizzes";
 
 /** { [courseSlug]: { [lessonKey]: Question[] } } */
 export const COURSE_QUIZ_OVERRIDES = {
   "artificial-intelligence-fundamentals": AI_FUNDAMENTALS_QUIZZES,
   "prompt-engineering": PROMPT_ENGINEERING_QUIZZES,
   "8-best-ai-tools-for-productivity": AI_TOOLS_PRODUCTIVITY_QUIZZES,
+  "data-science": DATA_SCIENCE_QUIZZES,
 };
 
 function hashSeed(str) {
