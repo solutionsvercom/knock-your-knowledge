@@ -27,6 +27,88 @@ const LESSON_MINS = [8, 12, 15, 10];
  * via optimizeCloudinaryVideoUrl (eco quality + capped 1280p H.264 MP4).
  */
 export const COURSE_VIDEO_OVERRIDES = {
+  "python-programming": {
+    "t01-v01": {
+      publicId: "Python_Basics_Introduction_Video-compressed_kw0mwm",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917303/Python_Basics_Introduction_Video-compressed_kw0mwm.mp4",
+    },
+    "t01-v02": {
+      publicId: "Python_Basics_Core_concepts_Video-compressed_ezc93u",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917303/Python_Basics_Core_concepts_Video-compressed_ezc93u.mp4",
+    },
+    "t01-v03": {
+      publicId: "Python_Basics_Hands-on_practice_Video-compressed_xwdogx",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917301/Python_Basics_Hands-on_practice_Video-compressed_xwdogx.mp4",
+    },
+    "t01-v04": {
+      publicId: "Python_Basics_Project_recap_Video-compressed_so9er5",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917300/Python_Basics_Project_recap_Video-compressed_so9er5.mp4",
+    },
+    "t02-v01": {
+      publicId: "Functions_Modules_Introduction_Video-compressed_b7m2af",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917280/Functions_Modules_Introduction_Video-compressed_b7m2af.mp4",
+    },
+    "t02-v02": {
+      publicId: "Functions_Modules_Core_concepts_Video-compressed_rer0db",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917261/Functions_Modules_Core_concepts_Video-compressed_rer0db.mp4",
+    },
+    "t02-v03": {
+      publicId: "Functions_Modules_Hands-on_practice_Video-compressed_wwqy2i",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917264/Functions_Modules_Hands-on_practice_Video-compressed_wwqy2i.mp4",
+    },
+    "t02-v04": {
+      publicId: "Functions_Modules_Project_recap_Video-compressed_kelnki",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917295/Functions_Modules_Project_recap_Video-compressed_kelnki.mp4",
+    },
+    "t03-v01": {
+      publicId: "OOP_Concepts_Introduction_Video-compressed_udhr3e",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917286/OOP_Concepts_Introduction_Video-compressed_udhr3e.mp4",
+    },
+    "t03-v02": {
+      publicId: "OOP_Concepts_Core_concepts_Video-compressed_ruaczy",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917295/OOP_Concepts_Core_concepts_Video-compressed_ruaczy.mp4",
+    },
+    "t03-v03": {
+      publicId: "OOP_Concepts_Hands-on_practice_Video-compressed_vf0uww",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917298/OOP_Concepts_Hands-on_practice_Video-compressed_vf0uww.mp4",
+    },
+    "t03-v04": {
+      publicId: "OOP_in_Python__The_Blueprint-compressed_at1sey",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917308/OOP_in_Python__The_Blueprint-compressed_at1sey.mp4",
+    },
+    "t04-v01": {
+      publicId: "File_IO_APIs_Introduction_Video-compressed_ka4nts",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917291/File_IO_APIs_Introduction_Video-compressed_ka4nts.mp4",
+    },
+    "t04-v02": {
+      publicId: "File_IO_APIs_Core_concepts_Video-compressed_qkim9y",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917271/File_IO_APIs_Core_concepts_Video-compressed_qkim9y.mp4",
+    },
+    "t04-v03": {
+      publicId: "File_IO_APIs_Hands-on_practice_Video-compressed_ljr9ux",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917273/File_IO_APIs_Hands-on_practice_Video-compressed_ljr9ux.mp4",
+    },
+    "t04-v04": {
+      publicId: "File_IO_APIs_Project_recap_Video-compressed_jqvsbk",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917277/File_IO_APIs_Project_recap_Video-compressed_jqvsbk.mp4",
+    },
+    "t05-v01": {
+      publicId: "Capstone_Project_Introduction_Video-compressed_mh561o",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917275/Capstone_Project_Introduction_Video-compressed_mh561o.mp4",
+    },
+    "t05-v02": {
+      publicId: "Capstone_Project_Core_concepts_Video-compressed_g3zt84",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917292/Capstone_Project_Core_concepts_Video-compressed_g3zt84.mp4",
+    },
+    "t05-v03": {
+      publicId: "Capstone_Project_Hands-on_practice_Video-compressed_pikqht",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917287/Capstone_Project_Hands-on_practice_Video-compressed_pikqht.mp4",
+    },
+    "t05-v04": {
+      publicId: "Capstone_Project_Project_recap_Video-compressed_ipmqvx",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917290/Capstone_Project_Project_recap_Video-compressed_ipmqvx.mp4",
+    },
+  },
   "data-science": {
     "t01-v01": {
       publicId: "Data_Wrangling-introduction-compressed_nwczsr",
