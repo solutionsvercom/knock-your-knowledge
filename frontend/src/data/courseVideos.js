@@ -273,6 +273,88 @@ export const COURSE_VIDEO_OVERRIDES = {
       url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917893/Business_Project_Project_recap_Video-compressed_vrkvgj.mp4",
     },
   },
+  "power-bi-dashboarding": {
+    "t01-v01": {
+      publicId: "Power_BI_Basics_Introduction_Video-compressed_niqofc",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917780/Power_BI_Basics_Introduction_Video-compressed_niqofc.mp4",
+    },
+    "t01-v02": {
+      publicId: "Power_BI_Basics_Core_concepts_video-compressed_ilrkcy",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917776/Power_BI_Basics_Core_concepts_video-compressed_ilrkcy.mp4",
+    },
+    "t01-v03": {
+      publicId: "Power_BI_Basics_Hands-on_practice_Video-compressed_touzbn",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917768/Power_BI_Basics_Hands-on_practice_Video-compressed_touzbn.mp4",
+    },
+    "t01-v04": {
+      publicId: "Power_BI_Basics_Project_recap_Video-compressed_fffyds",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917770/Power_BI_Basics_Project_recap_Video-compressed_fffyds.mp4",
+    },
+    "t02-v01": {
+      publicId: "DAX_Formulas_Introduction_Video-compressed_olimqq",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917761/DAX_Formulas_Introduction_Video-compressed_olimqq.mp4",
+    },
+    "t02-v02": {
+      publicId: "DAX_Formulas_Core_concepts_Video-compressed_ukkugh",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917769/DAX_Formulas_Core_concepts_Video-compressed_ukkugh.mp4",
+    },
+    "t02-v03": {
+      publicId: "DAX_Formulas_Hands-on_practice_Video-compressed_ouo1jw",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917745/DAX_Formulas_Hands-on_practice_Video-compressed_ouo1jw.mp4",
+    },
+    "t02-v04": {
+      publicId: "DAX_Formulas_Projct_recap_Video-compressed_h5ce91",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917756/DAX_Formulas_Projct_recap_Video-compressed_h5ce91.mp4",
+    },
+    "t03-v01": {
+      publicId: "Data_Modelling_Introduction_Video-compressed_ljuy8o",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917753/Data_Modelling_Introduction_Video-compressed_ljuy8o.mp4",
+    },
+    "t03-v02": {
+      publicId: "Data_Modelling_Core_concepts_Video-compressed_q4b55l",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917760/Data_Modelling_Core_concepts_Video-compressed_q4b55l.mp4",
+    },
+    "t03-v03": {
+      publicId: "Data_Modelling_Hands-on_practice_Video-compressed_efvcao",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917761/Data_Modelling_Hands-on_practice_Video-compressed_efvcao.mp4",
+    },
+    "t03-v04": {
+      publicId: "Data_Modelling_Project_recap_Video-compressed_fjqnu0",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917750/Data_Modelling_Project_recap_Video-compressed_fjqnu0.mp4",
+    },
+    "t04-v01": {
+      publicId: "Visuals_Filters_Introduction_Video-compressed_drctiy",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917784/Visuals_Filters_Introduction_Video-compressed_drctiy.mp4",
+    },
+    "t04-v02": {
+      publicId: "Visuals_Filters_Core_concepts_video-compressed_e5pesf",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917780/Visuals_Filters_Core_concepts_video-compressed_e5pesf.mp4",
+    },
+    "t04-v03": {
+      publicId: "Visuals_Filters_Hands-on_practice_video-compressed_nsdobe",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917775/Visuals_Filters_Hands-on_practice_video-compressed_nsdobe.mp4",
+    },
+    "t04-v04": {
+      publicId: "Visuals_Filters_Project_recap_Video-compressed_vsahs9",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917776/Visuals_Filters_Project_recap_Video-compressed_vsahs9.mp4",
+    },
+    "t05-v01": {
+      publicId: "Live_Dashboard_Introduction_Video-compressed_drurz1",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917781/Live_Dashboard_Introduction_Video-compressed_drurz1.mp4",
+    },
+    "t05-v02": {
+      publicId: "Live_Dashboard_Core_concepts_Video-compressed_qggkms",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917784/Live_Dashboard_Core_concepts_Video-compressed_qggkms.mp4",
+    },
+    "t05-v03": {
+      publicId: "Live_Dashboard_Hands-on_practice_Video-compressed_bd2v5z",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917759/Live_Dashboard_Hands-on_practice_Video-compressed_bd2v5z.mp4",
+    },
+    "t05-v04": {
+      publicId: "Live_Dashboard_Project_recap_Video-compressed_dmpwk9",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917769/Live_Dashboard_Project_recap_Video-compressed_dmpwk9.mp4",
+    },
+  },
   "data-science": {
     "t01-v01": {
       publicId: "Data_Wrangling-introduction-compressed_nwczsr",
