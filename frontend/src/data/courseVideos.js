@@ -437,6 +437,88 @@ export const COURSE_VIDEO_OVERRIDES = {
       url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918254/Storytelling_Project_recap_Video-compressed_dznk0m.mp4",
     },
   },
+  "jira-for-project-management": {
+    "t01-v01": {
+      publicId: "Jira_Basics_Introduction_Video-compressed_auv5bz",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917613/Jira_Basics_Introduction_Video-compressed_auv5bz.mp4",
+    },
+    "t01-v02": {
+      publicId: "Jira_Basics_Core_concepts_Video-compressed_ka4pmi",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917588/Jira_Basics_Core_concepts_Video-compressed_ka4pmi.mp4",
+    },
+    "t01-v03": {
+      publicId: "Jira_Basics_Hands-on_practice_Video-compressed_j8qhrp",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917608/Jira_Basics_Hands-on_practice_Video-compressed_j8qhrp.mp4",
+    },
+    "t01-v04": {
+      publicId: "Jira_Basics_Project_recap_Video-compressed_dr3kpb",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917608/Jira_Basics_Project_recap_Video-compressed_dr3kpb.mp4",
+    },
+    "t02-v01": {
+      publicId: "Scrum_Kanban_Introduction_Video-compressed_xcoaj7",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917624/Scrum_Kanban_Introduction_Video-compressed_xcoaj7.mp4",
+    },
+    "t02-v02": {
+      publicId: "Scrum_Kanban_Core_concepts_Video-compressed_zveuml",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917624/Scrum_Kanban_Core_concepts_Video-compressed_zveuml.mp4",
+    },
+    "t02-v03": {
+      publicId: "Scrum_Kanban_Hands-on_practice_Video-compressed_fgbnjr",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917620/Scrum_Kanban_Hands-on_practice_Video-compressed_fgbnjr.mp4",
+    },
+    "t02-v04": {
+      publicId: "Scrum_Kanban_Project_recap_Video-compressed_r4yzps",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917624/Scrum_Kanban_Project_recap_Video-compressed_r4yzps.mp4",
+    },
+    "t03-v01": {
+      publicId: "Backlogs_Sprints_Introduction_Video-compressed_ga5hf4",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917597/Backlogs_Sprints_Introduction_Video-compressed_ga5hf4.mp4",
+    },
+    "t03-v02": {
+      publicId: "Backlogs_Sprints_Core_concepts_Video-compressed_apkzzd",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917595/Backlogs_Sprints_Core_concepts_Video-compressed_apkzzd.mp4",
+    },
+    "t03-v03": {
+      publicId: "Backlogs_Sprints_Hands-on_practice_Video-compressed_sphzd0",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917592/Backlogs_Sprints_Hands-on_practice_Video-compressed_sphzd0.mp4",
+    },
+    "t03-v04": {
+      publicId: "Backlogs_Sprints_Project_recap_Video-compressed_vgdois",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917598/Backlogs_Sprints_Project_recap_Video-compressed_vgdois.mp4",
+    },
+    "t04-v01": {
+      publicId: "Reporting_Introduction_video-compressed_i3splj",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917614/Reporting_Introduction_video-compressed_i3splj.mp4",
+    },
+    "t04-v02": {
+      publicId: "Reporting_Core_concepts_Video-compressed_shabau",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917605/Reporting_Core_concepts_Video-compressed_shabau.mp4",
+    },
+    "t04-v03": {
+      publicId: "Reporting_Hands-on_practice_Video-compressed_twb05p",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917606/Reporting_Hands-on_practice_Video-compressed_twb05p.mp4",
+    },
+    "t04-v04": {
+      publicId: "Reporting___Project___recap_Video-compressed_emef1z",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917607/Reporting___Project___recap_Video-compressed_emef1z.mp4",
+    },
+    "t05-v01": {
+      publicId: "Team_Workflow_Introduction_Video-compressed_qbi8ea",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917625/Team_Workflow_Introduction_Video-compressed_qbi8ea.mp4",
+    },
+    "t05-v02": {
+      publicId: "Team_Workflow_Core_concepts_Video-compressed_efw3ba",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917625/Team_Workflow_Core_concepts_Video-compressed_efw3ba.mp4",
+    },
+    "t05-v03": {
+      publicId: "Team_Workflow_Hands-on_practice_Video-compressed_ynzlhx",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917616/Team_Workflow_Hands-on_practice_Video-compressed_ynzlhx.mp4",
+    },
+    "t05-v04": {
+      publicId: "Team_Workflow_Project_recap_Video-compressed_ndvxvs",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917637/Team_Workflow_Project_recap_Video-compressed_ndvxvs.mp4",
+    },
+  },
   "data-science": {
     "t01-v01": {
       publicId: "Data_Wrangling-introduction-compressed_nwczsr",
