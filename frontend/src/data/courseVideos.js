@@ -355,6 +355,88 @@ export const COURSE_VIDEO_OVERRIDES = {
       url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917769/Live_Dashboard_Project_recap_Video-compressed_dmpwk9.mp4",
     },
   },
+  "tableau-visualization": {
+    "t01-v01": {
+      publicId: "Tableau_Basics_Introduction_Video-compressed_eiwu9t",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918246/Tableau_Basics_Introduction_Video-compressed_eiwu9t.mp4",
+    },
+    "t01-v02": {
+      publicId: "Tableau_Basics_Core_concepts_Video-compressed_cqlowd",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918251/Tableau_Basics_Core_concepts_Video-compressed_cqlowd.mp4",
+    },
+    "t01-v03": {
+      publicId: "Tableau_Basics_Hands-on_practice_Video-compressed_dbjkri",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918241/Tableau_Basics_Hands-on_practice_Video-compressed_dbjkri.mp4",
+    },
+    "t01-v04": {
+      publicId: "Tableau_Basics_Project_recap_Video-compressed_y1jrjf",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918264/Tableau_Basics_Project_recap_Video-compressed_y1jrjf.mp4",
+    },
+    "t02-v01": {
+      publicId: "Calculated_Fields_Introduction_Video-compressed_wmubmk",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918218/Calculated_Fields_Introduction_Video-compressed_wmubmk.mp4",
+    },
+    "t02-v02": {
+      publicId: "Calculated_Fields_Core_concepts_Video-compressed_z4m43n",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918229/Calculated_Fields_Core_concepts_Video-compressed_z4m43n.mp4",
+    },
+    "t02-v03": {
+      publicId: "Calculated_Fields_Hands-on_practice_Video-compressed_rv3nmq",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918202/Calculated_Fields_Hands-on_practice_Video-compressed_rv3nmq.mp4",
+    },
+    "t02-v04": {
+      publicId: "Calculated_Fields_Project_recap_Video-compressed_tfwzey",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918228/Calculated_Fields_Project_recap_Video-compressed_tfwzey.mp4",
+    },
+    "t03-v01": {
+      publicId: "Dashboard_Design_Introduction_Video-compressed_anvnox",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918223/Dashboard_Design_Introduction_Video-compressed_anvnox.mp4",
+    },
+    "t03-v02": {
+      publicId: "Dashboard_Design_Core_concepts_Video-compressed_oay9z5",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918238/Dashboard_Design_Core_concepts_Video-compressed_oay9z5.mp4",
+    },
+    "t03-v03": {
+      publicId: "Dashboard_Design_Hands-on_practice_Video-compressed_ummjih",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918223/Dashboard_Design_Hands-on_practice_Video-compressed_ummjih.mp4",
+    },
+    "t03-v04": {
+      publicId: "Dashboard_Design_Project_recap_Video-compressed_jgqoi4",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918234/Dashboard_Design_Project_recap_Video-compressed_jgqoi4.mp4",
+    },
+    "t04-v01": {
+      publicId: "Data_Blending_Introduction_video-compressed_vlve8a",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918243/Data_Blending_Introduction_video-compressed_vlve8a.mp4",
+    },
+    "t04-v02": {
+      publicId: "Data_Blending_Core_concepts_Video-compressed_j35yaa",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918236/Data_Blending_Core_concepts_Video-compressed_j35yaa.mp4",
+    },
+    "t04-v03": {
+      publicId: "Data_Blending_Hands-on_practice_Video-compressed_fxsjop",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918232/Data_Blending_Hands-on_practice_Video-compressed_fxsjop.mp4",
+    },
+    "t04-v04": {
+      publicId: "Data_Blending_Project_recap_Video-compressed_guap5j",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918243/Data_Blending_Project_recap_Video-compressed_guap5j.mp4",
+    },
+    "t05-v01": {
+      publicId: "Storytelling_Introduction_Vide-compressed_cfsa3j",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918244/Storytelling_Introduction_Vide-compressed_cfsa3j.mp4",
+    },
+    "t05-v02": {
+      publicId: "Storytelling_Core_concepts_Video-compressed_sjop7z",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918234/Storytelling_Core_concepts_Video-compressed_sjop7z.mp4",
+    },
+    "t05-v03": {
+      publicId: "Storytelling_Hands-on_practice_Video_recap_Video-compressed_qzgchr",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918248/Storytelling_Hands-on_practice_Video_recap_Video-compressed_qzgchr.mp4",
+    },
+    "t05-v04": {
+      publicId: "Storytelling_Project_recap_Video-compressed_dznk0m",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918254/Storytelling_Project_recap_Video-compressed_dznk0m.mp4",
+    },
+  },
   "data-science": {
     "t01-v01": {
       publicId: "Data_Wrangling-introduction-compressed_nwczsr",
