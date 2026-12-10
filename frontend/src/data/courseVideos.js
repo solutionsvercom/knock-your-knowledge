@@ -109,6 +109,88 @@ export const COURSE_VIDEO_OVERRIDES = {
       url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917290/Capstone_Project_Project_recap_Video-compressed_ipmqvx.mp4",
     },
   },
+  "sql-for-data-analysis": {
+    "t01-v01": {
+      publicId: "SQL_Basics_Introduction_video-compressed_wyores",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918079/SQL_Basics_Introduction_video-compressed_wyores.mp4",
+    },
+    "t01-v02": {
+      publicId: "SQL_Basics_Core_concepts_video-compressed_ad869n",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918065/SQL_Basics_Core_concepts_video-compressed_ad869n.mp4",
+    },
+    "t01-v03": {
+      publicId: "SQL_Basics_Hands-on_practice_video-compressed_deutd4",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918070/SQL_Basics_Hands-on_practice_video-compressed_deutd4.mp4",
+    },
+    "t01-v04": {
+      publicId: "SQL_Basics_Project_recap_video-compressed_swr4di",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918073/SQL_Basics_Project_recap_video-compressed_swr4di.mp4",
+    },
+    "t02-v01": {
+      publicId: "Joins_Aggregations_Introduction_video-compressed_zaxyh8",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918068/Joins_Aggregations_Introduction_video-compressed_zaxyh8.mp4",
+    },
+    "t02-v02": {
+      publicId: "Joins_Aggregations_Core_concepts_video-compressed_bid5wk",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918069/Joins_Aggregations_Core_concepts_video-compressed_bid5wk.mp4",
+    },
+    "t02-v03": {
+      publicId: "Joins_Aggregations_Hands-on_practice_video-compressed_bfcilq",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918062/Joins_Aggregations_Hands-on_practice_video-compressed_bfcilq.mp4",
+    },
+    "t02-v04": {
+      publicId: "Joins_Aggregations_Project_recap_video-compressed_fhgoko",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918069/Joins_Aggregations_Project_recap_video-compressed_fhgoko.mp4",
+    },
+    "t03-v01": {
+      publicId: "Window_Functions_Introduction_Video-compressed_xzmyrd",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918077/Window_Functions_Introduction_Video-compressed_xzmyrd.mp4",
+    },
+    "t03-v02": {
+      publicId: "Window_Functions_Core_concepts_video-compressed_ubcnnb",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918073/Window_Functions_Core_concepts_video-compressed_ubcnnb.mp4",
+    },
+    "t03-v03": {
+      publicId: "Window_Functions_Hands-on_practice_Video-compressed_bookmz",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918105/Window_Functions_Hands-on_practice_Video-compressed_bookmz.mp4",
+    },
+    "t03-v04": {
+      publicId: "Window_Functions_Project_recap_Video-compressed_zhfkm9",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918085/Window_Functions_Project_recap_Video-compressed_zhfkm9.mp4",
+    },
+    "t04-v01": {
+      publicId: "Stored_Procedures_Introduction_Video-compressed_fvan2z",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918084/Stored_Procedures_Introduction_Video-compressed_fvan2z.mp4",
+    },
+    "t04-v02": {
+      publicId: "Stored_Procedures_-_Core_concept_Video-compressed_jygxip",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918079/Stored_Procedures_-_Core_concept_Video-compressed_jygxip.mp4",
+    },
+    "t04-v03": {
+      publicId: "Stored_Procedures_Hands-on_practice_Video-compressed_mxifmv",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918093/Stored_Procedures_Hands-on_practice_Video-compressed_mxifmv.mp4",
+    },
+    "t04-v04": {
+      publicId: "Stored_Procedures_Project_recap_Video-compressed_f8mezm",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918083/Stored_Procedures_Project_recap_Video-compressed_f8mezm.mp4",
+    },
+    "t05-v01": {
+      publicId: "Analytics_Project_Introduction_Video-compressed_yztcua",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918023/Analytics_Project_Introduction_Video-compressed_yztcua.mp4",
+    },
+    "t05-v02": {
+      publicId: "Analytics_Project_Core_concepts_Video-compressed_oiqh2w",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918034/Analytics_Project_Core_concepts_Video-compressed_oiqh2w.mp4",
+    },
+    "t05-v03": {
+      publicId: "Analytics_Project_Hands-on_practice_Video-compressed_af0gsb",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918049/Analytics_Project_Hands-on_practice_Video-compressed_af0gsb.mp4",
+    },
+    "t05-v04": {
+      publicId: "Analytics_Project_Project_recap_Video-compressed_yuz5pu",
+      url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796918049/Analytics_Project_Project_recap_Video-compressed_yuz5pu.mp4",
+    },
+  },
   "data-science": {
     "t01-v01": {
       publicId: "Data_Wrangling-introduction-compressed_nwczsr",
