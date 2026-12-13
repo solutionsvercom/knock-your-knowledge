@@ -601,6 +601,88 @@ export const COURSE_VIDEO_OVERRIDES = {
       url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158790/Link_Building_Project_recap_Video-compressed_ipjil9.mp4",
     },
   },
+  "sem-search-engine-marketing": {
+    "t01-v01": {
+      publicId: "Google_Ads_Setup_Introduction_Video-compressed_jxavs7",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158607/Google_Ads_Setup_Introduction_Video-compressed_jxavs7.mp4",
+    },
+    "t01-v02": {
+      publicId: "Google_Ads_Setup_Core_concepts_Video-compressed_h1xfve",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158617/Google_Ads_Setup_Core_concepts_Video-compressed_h1xfve.mp4",
+    },
+    "t01-v03": {
+      publicId: "Google_Ads_Setup_Hands-on_practice_Video-compressed_qkd16g",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158602/Google_Ads_Setup_Hands-on_practice_Video-compressed_qkd16g.mp4",
+    },
+    "t01-v04": {
+      publicId: "Google_Ads_Setup_Project_recap_Video-compressed_yzlzxo",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158599/Google_Ads_Setup_Project_recap_Video-compressed_yzlzxo.mp4",
+    },
+    "t02-v01": {
+      publicId: "Keyword_Bidding_Introduction_Video-compressed_regcty",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158612/Keyword_Bidding_Introduction_Video-compressed_regcty.mp4",
+    },
+    "t02-v02": {
+      publicId: "Keyword_Bidding_Core_concepts_Video-compressed_ycisgk",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158610/Keyword_Bidding_Core_concepts_Video-compressed_ycisgk.mp4",
+    },
+    "t02-v03": {
+      publicId: "Keyword_Bidding_Hands-on_practice_Video-compressed_dbb01t",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158619/Keyword_Bidding_Hands-on_practice_Video-compressed_dbb01t.mp4",
+    },
+    "t02-v04": {
+      publicId: "Keyword_Bidding_Project_recap_Video-compressed_sja8l5",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158622/Keyword_Bidding_Project_recap_Video-compressed_sja8l5.mp4",
+    },
+    "t03-v01": {
+      publicId: "Ad_Copy_Introduction_video-compressed_u63csq",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158604/Ad_Copy_Introduction_video-compressed_u63csq.mp4",
+    },
+    "t03-v02": {
+      publicId: "Ad_Copy_Core_concepts_video-compressed_azeu6h",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158643/Ad_Copy_Core_concepts_video-compressed_azeu6h.mp4",
+    },
+    "t03-v03": {
+      publicId: "Ad_Copy_Hands-on_practice_Video-compressed_p252fv",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158594/Ad_Copy_Hands-on_practice_Video-compressed_p252fv.mp4",
+    },
+    "t03-v04": {
+      publicId: "Ad_Copy_Project_recap_Video-compressed_hnoi4a",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158587/Ad_Copy_Project_recap_Video-compressed_hnoi4a.mp4",
+    },
+    "t04-v01": {
+      publicId: "Landing_Pages_Introduction_Video-compressed_lpo1tg",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158631/Landing_Pages_Introduction_Video-compressed_lpo1tg.mp4",
+    },
+    "t04-v02": {
+      publicId: "Landing_Pages_Core_concepts_video-compressed_vx7a2z",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158622/Landing_Pages_Core_concepts_video-compressed_vx7a2z.mp4",
+    },
+    "t04-v03": {
+      publicId: "Landing_Pages_Hands-on_practice_video-compressed_exhjqr",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158626/Landing_Pages_Hands-on_practice_video-compressed_exhjqr.mp4",
+    },
+    "t04-v04": {
+      publicId: "Landing_Pages_Project_recap_Video-compressed_vvhq7w",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158626/Landing_Pages_Project_recap_Video-compressed_vvhq7w.mp4",
+    },
+    "t05-v01": {
+      publicId: "ROI_Optimisation_Introduction_Video-compressed_amrjws",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158632/ROI_Optimisation_Introduction_Video-compressed_amrjws.mp4",
+    },
+    "t05-v02": {
+      publicId: "ROI_Optimisation_Core_concepts_Video-compressed_pg6gvp",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158629/ROI_Optimisation_Core_concepts_Video-compressed_pg6gvp.mp4",
+    },
+    "t05-v03": {
+      publicId: "ROI_Optimisation_Hands-on_practice_Video-compressed_xjxoyv",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158637/ROI_Optimisation_Hands-on_practice_Video-compressed_xjxoyv.mp4",
+    },
+    "t05-v04": {
+      publicId: "ROI_Optimisation_Project_recap_Video-compressed_mcryed",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158635/ROI_Optimisation_Project_recap_Video-compressed_mcryed.mp4",
+    },
+  },
   "data-science": {
     "t01-v01": {
       publicId: "Data_Wrangling-introduction-compressed_nwczsr",
