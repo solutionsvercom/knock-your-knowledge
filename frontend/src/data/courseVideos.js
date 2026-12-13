@@ -765,6 +765,88 @@ export const COURSE_VIDEO_OVERRIDES = {
       url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159067/Influencer_Marketing_Project_recap_Video-compressed_n2mhio.mp4",
     },
   },
+  "smo-social-media-optimization": {
+    "t01-v01": {
+      publicId: "Profile_Optimisation__Introduction_Video-compressed_s8m98i",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159253/Profile_Optimisation__Introduction_Video-compressed_s8m98i.mp4",
+    },
+    "t01-v02": {
+      publicId: "Profile_Optimisation__Core_concepts_Video-compressed_vlxmbz",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159238/Profile_Optimisation__Core_concepts_Video-compressed_vlxmbz.mp4",
+    },
+    "t01-v03": {
+      publicId: "Profile_Optimisation_Hands-on_practice_video-compressed_fc1u9y",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159232/Profile_Optimisation_Hands-on_practice_video-compressed_fc1u9y.mp4",
+    },
+    "t01-v04": {
+      publicId: "Profile_Optimisation_Project_recap_Video-compressed_sxq7mp",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159244/Profile_Optimisation_Project_recap_Video-compressed_sxq7mp.mp4",
+    },
+    "t02-v01": {
+      publicId: "Hashtag_Strategy_Introduction_Video-compressed_sqbyxj",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159240/Hashtag_Strategy_Introduction_Video-compressed_sqbyxj.mp4",
+    },
+    "t02-v02": {
+      publicId: "Hashtag_Strategy_Core_concepts_Video-compressed_rnixho",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159233/Hashtag_Strategy_Core_concepts_Video-compressed_rnixho.mp4",
+    },
+    "t02-v03": {
+      publicId: "Hashtag_Strategy_Hands-on_practice_Video-compressed_fmly7z",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159222/Hashtag_Strategy_Hands-on_practice_Video-compressed_fmly7z.mp4",
+    },
+    "t02-v04": {
+      publicId: "Hashtag_Strategy_Project_recap_Video-compressed_vouyig",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159247/Hashtag_Strategy_Project_recap_Video-compressed_vouyig.mp4",
+    },
+    "t03-v01": {
+      publicId: "Engagement_Tactics_Introduction_Video-compressed_pvjta0",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159229/Engagement_Tactics_Introduction_Video-compressed_pvjta0.mp4",
+    },
+    "t03-v02": {
+      publicId: "Engagement_Tactics_Core_concepts_Video-compressed_mez94m",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159229/Engagement_Tactics_Core_concepts_Video-compressed_mez94m.mp4",
+    },
+    "t03-v03": {
+      publicId: "Engagement_Tactics_Hands-on_practice_Video-compressed_javtzz",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159224/Engagement_Tactics_Hands-on_practice_Video-compressed_javtzz.mp4",
+    },
+    "t03-v04": {
+      publicId: "Engagement_Tactics_Project_recap_Video-compressed_dudnvu",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159237/Engagement_Tactics_Project_recap_Video-compressed_dudnvu.mp4",
+    },
+    "t04-v01": {
+      publicId: "Community_Building_Introduction_Video-compressed_s1vfwe",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159209/Community_Building_Introduction_Video-compressed_s1vfwe.mp4",
+    },
+    "t04-v02": {
+      publicId: "Community_Building_Core_concepts_Video-compressed_wdvdgp",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159190/Community_Building_Core_concepts_Video-compressed_wdvdgp.mp4",
+    },
+    "t04-v03": {
+      publicId: "Community_Building_Hands-on_practice_Video-compressed_pty1w7",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159253/Community_Building_Hands-on_practice_Video-compressed_pty1w7.mp4",
+    },
+    "t04-v04": {
+      publicId: "Community_Building_Project_recap_Video-compressed_fbrwrf",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159208/Community_Building_Project_recap_Video-compressed_fbrwrf.mp4",
+    },
+    "t05-v01": {
+      publicId: "Analytics_Introduction_Video-compressed_etgwsh",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159199/Analytics_Introduction_Video-compressed_etgwsh.mp4",
+    },
+    "t05-v02": {
+      publicId: "Analytics_Core_concepts_Video-compressed_zce7u7",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159221/Analytics_Core_concepts_Video-compressed_zce7u7.mp4",
+    },
+    "t05-v03": {
+      publicId: "Analytics-_Hands_on_practice-compressed_t4y6ea",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159203/Analytics-_Hands_on_practice-compressed_t4y6ea.mp4",
+    },
+    "t05-v04": {
+      publicId: "Analytics_Project_recap_Video-compressed_xtdlof",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159206/Analytics_Project_recap_Video-compressed_xtdlof.mp4",
+    },
+  },
   "data-science": {
     "t01-v01": {
       publicId: "Data_Wrangling-introduction-compressed_nwczsr",
