@@ -7,6 +7,7 @@ import CTASection from "../components/home/CTASection";
 import FeaturesSection from "../components/home/FeaturesSection";
 import LearningJourneySection from "../components/home/LearningJourneySection";
 import HomeApplyPopup from "../components/home/HomeApplyPopup";
+import StartChatButton from "@/components/contact/StartChatButton";
 import { asArray } from "@/lib/asArray";
 
 export default function Home() {
@@ -25,6 +26,9 @@ export default function Home() {
 
   return (
     <div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex justify-end">
+        <StartChatButton variant="inline" />
+      </div>
       <HeroSection />
       <FeaturesSection />
       <LearningJourneySection />

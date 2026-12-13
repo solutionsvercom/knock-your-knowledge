@@ -4,6 +4,7 @@ import { createPageUrl } from "../utils";
 import { Instagram, Youtube, Linkedin, ArrowRight, Mail, Phone, ExternalLink } from "lucide-react";
 import {
   whatsappGetStartedUrl,
+  whatsappStartChatUrl,
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_TEL,
@@ -201,6 +202,17 @@ export default function Footer() {
                 >
                   <Phone className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "#a78bfa" }} />
                   {CONTACT_PHONE}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={whatsappStartChatUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-sm transition-colors hover:text-white"
+                  style={{ color: "#475569" }}
+                >
+                  Start Chat on WhatsApp
                 </a>
               </li>
             </ul>

@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import GetStartedLink from "@/components/navigation/GetStartedLink";
 import { DesktopSiteNav, MobileSiteNav } from "@/components/navigation/SiteNav";
 import SearchWhatsAppPrompt from "@/components/contact/SearchWhatsAppPrompt";
+import StartChatButton from "@/components/contact/StartChatButton";
 import { KYK_LOGO_SRC } from "@/config/contact";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -215,6 +216,7 @@ export default function Layout({ children, currentPageName }) {
 
       <main className="relative z-0 overflow-x-hidden w-full max-w-[100vw]">{children}</main>
       <Footer />
+      <StartChatButton />
       <SearchWhatsAppPrompt />
     </div>
   );

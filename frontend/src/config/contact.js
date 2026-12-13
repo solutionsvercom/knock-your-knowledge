@@ -44,6 +44,12 @@ export function whatsappGetStartedUrl() {
   return `https://wa.me/${WHATSAPP_APPLY_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+/** Site-wide Start Chat button: opens WhatsApp with the owner number. */
+export function whatsappStartChatUrl() {
+  const message = "Hi, I want to start a chat with Knock Your Knowledge.";
+  return `https://wa.me/${WHATSAPP_APPLY_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 /** Pre-filled WhatsApp note for people who found KYK via search. */
 export function whatsappCoursesInquiryUrl() {
   const lines = INTERNSHIP_OPTIONS.map((opt) => `• ${opt}`).join("\n");

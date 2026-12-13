@@ -57,7 +57,7 @@ export default function SearchWhatsAppPrompt() {
   if (!visible) return null;
 
   return (
-    <div className="fixed z-[210] bottom-4 right-4 left-4 sm:left-auto sm:w-[340px]">
+    <div className="fixed z-[210] bottom-20 right-4 left-4 sm:left-auto sm:w-[340px]">
       <div
         className="relative rounded-2xl p-4 shadow-2xl"
         style={{ background: "#0b1224", border: "1px solid rgba(52,211,153,0.35)" }}
