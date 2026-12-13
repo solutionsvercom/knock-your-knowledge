@@ -30,6 +30,7 @@ export default function CourseVideos() {
   const navigate = useNavigate();
   const { addItem } = useCart();
   const { isAuthenticated, isLoadingAuth } = useAuth();
+  const showCart = Boolean(isAuthenticated) && !isLoadingAuth;
 
   const { data: cloud } = useQuery({
     queryKey: ["cloudinary-status"],
@@ -66,12 +67,12 @@ export default function CourseVideos() {
 
   const enroll = () => {
     if (!product) return;
-    addItem(product);
     if (isLoadingAuth) return;
     if (!isAuthenticated) {
       navigate(`/login?mode=signup&next=${encodeURIComponent("/Checkout")}`);
       return;
     }
+    addItem(product);
     navigate("/Checkout");
   };
 
@@ -154,18 +155,20 @@ export default function CourseVideos() {
             until you enroll — progress and quiz unlocks are tracked in the course player.
           </p>
           <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={enroll}
-              className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl text-sm font-semibold text-white"
-              style={{
-                background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
-                boxShadow: "0 0 16px rgba(124,58,237,0.35)",
-              }}
-            >
-              <ShoppingCart className="w-4 h-4" />
-              Enroll now · {courseFeeLabel(product)}
-            </button>
+            {showCart ? (
+              <button
+                type="button"
+                onClick={enroll}
+                className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl text-sm font-semibold text-white"
+                style={{
+                  background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
+                  boxShadow: "0 0 16px rgba(124,58,237,0.35)",
+                }}
+              >
+                <ShoppingCart className="w-4 h-4" />
+                Enroll now · {courseFeeLabel(product)}
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={goLearning}
@@ -345,15 +348,17 @@ export default function CourseVideos() {
           <p className="text-sm mb-5" style={{ color: "#94a3b8" }}>
             Enroll in {post.title} separately — you do not need the full internship track.
           </p>
-          <button
-            type="button"
-            onClick={enroll}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white"
-            style={{ background: "linear-gradient(135deg, #7c3aed, #4f46e5)" }}
-          >
-            <CheckCircle2 className="w-4 h-4" />
-            Enroll now
-          </button>
+          {showCart ? (
+            <button
+              type="button"
+              onClick={enroll}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white"
+              style={{ background: "linear-gradient(135deg, #7c3aed, #4f46e5)" }}
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              Enroll now
+            </button>
+          ) : null}
         </div>
       </div>
 

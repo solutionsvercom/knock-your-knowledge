@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/api/apiClient";
+import { trackSignUp } from "@/lib/analytics";
 import { GraduationCap } from "lucide-react";
 
 function initialMode() {
@@ -55,6 +56,7 @@ export default function Login() {
           full_name: fullName.trim(),
           password,
         });
+        trackSignUp({ email: email.trim(), fullName: fullName.trim() });
         window.location.href = nextUrl;
         return;
       }

@@ -17,7 +17,7 @@ export async function getCashfreeConfig() {
   return data;
 }
 
-export async function createCashfreeOrder({ amountInr, items, coupon, customer, loginPassword }) {
+export async function createCashfreeOrder({ amountInr, items, coupon, customer, loginPassword, attribution }) {
   const res = await fetch(apiUrl("/payments/create-order"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -26,6 +26,7 @@ export async function createCashfreeOrder({ amountInr, items, coupon, customer, 
       items,
       coupon,
       customer,
+      attribution: attribution || undefined,
       loginPassword: loginPassword || undefined,
     }),
   });

@@ -5,6 +5,7 @@ import { api, getSessionLoginCredentials } from "@/api/apiClient";
 import { asArray } from "@/lib/asArray";
 import { useCart } from "@/lib/CartContext";
 import { useAuth } from "@/lib/AuthContext";
+import { checkoutAttributionPayload, trackInitiateCheckout, trackPurchase } from "@/lib/analytics";
 import { resolveCoupon } from "@/config/coupons";
 import {
   GST_RATE,
@@ -200,9 +201,21 @@ export default function Checkout() {
       orderId,
       paymentId: verified?.payment?.paymentId || paymentMeta.paymentId || "",
     });
+    trackPurchase({
+      items,
+      value: payableTotal,
+      orderId,
+    });
     clear();
     navigate("/Dashboard", { replace: true });
   };
+
+  useEffect(() => {
+    if (!items.length) return;
+    trackInitiateCheckout(items, payableTotal);
+    // Fire once when the checkout page opens with a cart.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Return URL from Cashfree redirect after payment
   useEffect(() => {
@@ -261,6 +274,7 @@ export default function Checkout() {
           email: user?.email || creds.email || "",
           contact,
         },
+        attribution: checkoutAttributionPayload(),
         loginPassword: creds.password,
       });
 

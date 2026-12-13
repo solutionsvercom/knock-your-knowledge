@@ -15,6 +15,8 @@ import {
   CAPSTONE_PASS_PCT,
 } from "../models/CapstoneSubmission.js";
 import { tryIssueCertificate } from "./learning.js";
+import { TrackingEvent } from "../models/TrackingEvent.js";
+import { VisitorSession } from "../models/VisitorSession.js";
 
 const router = Router();
 
@@ -189,6 +191,8 @@ router.get("/payments", async (_req, res) => {
         customer: p.customer,
         items: p.items,
         provider: p.provider || "cashfree",
+        attribution: p.attribution || {},
+        trafficSource: p.attribution?.trafficSource || "direct",
         createdAt: p.createdAt,
       })),
     });
@@ -650,6 +654,76 @@ router.patch("/capstones/:id", async (req, res) => {
   } catch (err) {
     console.error("[API] PATCH /api/admin/capstones/:id", err);
     return res.status(500).json({ message: "Could not update capstone marks." });
+  }
+});
+
+/** Visitor sessions, conversion events, and attributed purchases */
+router.get("/tracking", async (_req, res) => {
+  try {
+    const [sessions, events, paidOrders, enrollments] = await Promise.all([
+      VisitorSession.find().sort({ updatedAt: -1 }).limit(200).lean(),
+      TrackingEvent.find().sort({ createdAt: -1 }).limit(300).lean(),
+      PaymentOrder.find({ status: "paid" }).sort({ createdAt: -1 }).limit(200).lean(),
+      Enrollment.find().sort({ createdAt: -1 }).limit(300).lean(),
+    ]);
+
+    const purchases = [];
+    for (const order of paidOrders) {
+      const items = Array.isArray(order.items) && order.items.length ? order.items : [{}];
+      items.forEach((item, index) => {
+        purchases.push({
+          id: `${order._id}-${index}`,
+          orderId: order.orderId,
+          studentName: order.customer?.name || "",
+          studentEmail: order.customer?.email || "",
+          studentPhone: order.customer?.contact || "",
+          itemType: item.type || "internship",
+          itemId: item.id || "",
+          itemTitle: item.title || "KYK Program",
+          amountPaid: Number(item.payable ?? order.amountInr) || 0,
+          createdAt: order.createdAt,
+          trafficSource: order.attribution?.trafficSource || "direct",
+          fbclid: order.attribution?.fbclid || "",
+          utmSource: order.attribution?.utmSource || "",
+          utmMedium: order.attribution?.utmMedium || "",
+          utmCampaign: order.attribution?.utmCampaign || "",
+        });
+      });
+    }
+
+    if (!purchases.length) {
+      for (const row of enrollments) {
+        purchases.push({
+          id: String(row._id),
+          orderId: row.orderId,
+          studentName: row.studentName,
+          studentEmail: row.studentEmail,
+          studentPhone: row.studentPhone,
+          itemType: row.itemType || "internship",
+          itemId: row.itemId,
+          itemTitle: row.itemTitle,
+          amountPaid: row.amountPaid,
+          createdAt: row.createdAt,
+          trafficSource: row.trafficSource || "direct",
+          fbclid: row.fbclid || "",
+          utmSource: row.utmSource || "",
+          utmMedium: row.utmMedium || "",
+          utmCampaign: row.utmCampaign || "",
+        });
+      }
+    }
+
+    return res.json({
+      sessionCount: sessions.length,
+      eventCount: events.length,
+      purchaseTotal: paidOrders.reduce((sum, order) => sum + (order.amountInr || 0), 0),
+      sessions,
+      events: events.map((row) => ({ ...row, id: row._id })),
+      purchases,
+    });
+  } catch (err) {
+    console.error("[API] admin tracking", err);
+    return res.status(500).json({ message: "Could not load visitor CRM." });
   }
 });
 

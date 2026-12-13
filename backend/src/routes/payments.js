@@ -7,6 +7,7 @@ import { cashfreeTwoFactorSignature } from "../utils/cashfreeAuth.js";
 import { LIVE_SITE_URL } from "../config/site.js";
 import { sendEnrollmentWelcomeEmail } from "../utils/enrollmentEmail.js";
 import { ensureStudentAccount, isPlaceholderEmail } from "../utils/ensureStudent.js";
+import { normalizeAttribution, trafficSourceFromAttr } from "../utils/attribution.js";
 
 const router = Router();
 const CF_API_VERSION = process.env.CASHFREE_API_VERSION || "2023-08-01";
@@ -199,6 +200,12 @@ async function markPaidAndEnroll(doc, paymentId, { loginPassword } = {}) {
         paymentId: payId,
         invoiceNumber,
         status: "paid",
+        trafficSource: updated.attribution?.trafficSource || "direct",
+        fbclid: updated.attribution?.fbclid || "",
+        utmSource: updated.attribution?.utmSource || "",
+        utmMedium: updated.attribution?.utmMedium || "",
+        utmCampaign: updated.attribution?.utmCampaign || "",
+        sessionId: updated.attribution?.sessionId || "",
       });
     }
   }
@@ -323,6 +330,9 @@ router.post("/create-order", async (req, res) => {
       return res.status(502).json({ message: "Cashfree did not return a payment session." });
     }
 
+    const attribution = normalizeAttribution(req.body?.attribution || {});
+    attribution.trafficSource = trafficSourceFromAttr(attribution);
+
     await PaymentOrder.create({
       provider: "cashfree",
       orderId,
@@ -334,6 +344,7 @@ router.post("/create-order", async (req, res) => {
       coupon: req.body?.coupon || null,
       items: Array.isArray(req.body?.items) ? req.body.items : [],
       customer,
+      attribution,
       pendingWelcomePassword: loginPassword || null,
     });
 

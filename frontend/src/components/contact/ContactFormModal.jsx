@@ -7,6 +7,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { INTERNSHIP_OPTIONS, submitContactLead } from "@/api/contactApi";
+import { trackLead } from "@/lib/analytics";
 import { Loader2, CheckCircle2, Mail, Phone, GraduationCap, User } from "lucide-react";
 
 const empty = { name: "", email: "", phone: "", internshipInterest: "" };
@@ -59,6 +60,13 @@ export default function ContactFormModal({ open, onOpenChange, defaults }) {
     setSubmitting(true);
     try {
       await submitContactLead({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        internshipInterest: form.internshipInterest,
+        source,
+      });
+      trackLead({
         name: form.name,
         email: form.email,
         phone: form.phone,

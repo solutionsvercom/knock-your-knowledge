@@ -71,7 +71,8 @@ export default function PrivacyPolicy() {
             <li>
               <span className="text-white font-medium">Technical data</span> — basic logs such as IP address, browser
               type, and pages requested that help us run and secure the site. Analytics tools (such as Google Analytics)
-              may collect usage statistics when enabled.
+              may collect usage statistics when enabled. Meta Pixel and Google Tag Manager, when configured, may
+              record page visits and conversion events such as cart, checkout, signup, and purchase.
             </li>
           </ul>
         </section>

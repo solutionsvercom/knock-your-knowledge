@@ -3,10 +3,11 @@ import { useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { api } from '@/api/apiClient';
 import { pagesConfig } from '@/pages.config';
+import { identifyAnalyticsUser, trackPageView } from '@/lib/analytics';
 
 export default function NavigationTracker() {
     const location = useLocation();
-    const { isAuthenticated } = useAuth();
+    const { isAuthenticated, user } = useAuth();
     const { Pages, mainPage } = pagesConfig;
     const mainPageKey = mainPage ?? Object.keys(Pages)[0];
 
@@ -15,6 +16,15 @@ export default function NavigationTracker() {
         window.scrollTo(0, 0);
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
+    }, [location.pathname, location.search]);
+
+    useEffect(() => {
+        if (user) identifyAnalyticsUser(user);
+    }, [user]);
+
+    useEffect(() => {
+        const path = `${location.pathname}${location.search || ''}`;
+        trackPageView({ path, title: document.title });
     }, [location.pathname, location.search]);
 
     // Log user activity when navigating to a page

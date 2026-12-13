@@ -198,7 +198,7 @@ function CourseCard({ course, onAddToCart, inCart = false }) {
   );
 }
 
-function TrackBundleCard({ offer, onAdd, inCart }) {
+function TrackBundleCard({ offer, onAdd, inCart, showCart = false }) {
   const soloTotal = offer.courseFee * offer.titles.length;
   const bundleHref = offer.slug ? `/Bundles/${offer.slug}` : "/Bundles";
   return (
@@ -244,18 +244,20 @@ function TrackBundleCard({ offer, onAdd, inCart }) {
         >
           {offer.pageTitle}
         </Link>
-        <button
-          type="button"
-          onClick={onAdd}
-          className="inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-xl text-sm font-semibold text-white"
-          style={{
-            background: inCart ? "rgba(52,211,153,0.2)" : "linear-gradient(135deg, #2563eb, #7c3aed)",
-            border: inCart ? "1px solid rgba(52,211,153,0.35)" : "none",
-          }}
-        >
-          <ShoppingCart className="w-4 h-4" />
-          {inCart ? "In cart · Checkout" : "Add bundle to cart"}
-        </button>
+        {showCart ? (
+          <button
+            type="button"
+            onClick={onAdd}
+            className="inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-xl text-sm font-semibold text-white"
+            style={{
+              background: inCart ? "rgba(52,211,153,0.2)" : "linear-gradient(135deg, #2563eb, #7c3aed)",
+              border: inCart ? "1px solid rgba(52,211,153,0.35)" : "none",
+            }}
+          >
+            <ShoppingCart className="w-4 h-4" />
+            {inCart ? "In cart · Checkout" : "Add bundle to cart"}
+          </button>
+        ) : null}
       </div>
     </div>
   );
@@ -270,6 +272,7 @@ export default function Courses() {
   const navigate = useNavigate();
   const { addItem, items } = useCart();
   const { isAuthenticated, isLoadingAuth } = useAuth();
+  const showCart = Boolean(isAuthenticated) && !isLoadingAuth;
   const {
     data: apiCoursesRaw,
     isLoading,
@@ -304,6 +307,10 @@ export default function Courses() {
   };
 
   const addCourseToCart = (course) => {
+    if (!showCart) {
+      goCheckout();
+      return;
+    }
     const id = course.id || catalogCartIdFromTitle(course.title);
     const offer = retailOfferForTitle(course.title);
     addItem({
@@ -317,6 +324,10 @@ export default function Courses() {
   };
 
   const addTrackBundle = (offer, courses) => {
+    if (!showCart) {
+      goCheckout();
+      return;
+    }
     const cover = courses.find((c) => c.image || c.thumbnail);
     addItem(
       {
@@ -470,6 +481,7 @@ export default function Courses() {
                   offer={bundleOffer}
                   onAdd={() => addTrackBundle(bundleOffer, cat.courses)}
                   inCart={items.some((x) => x.type === "bundle" && x.id === bundleOffer.id)}
+                  showCart={showCart}
                 />
               ) : null}
 
@@ -479,7 +491,7 @@ export default function Courses() {
                   <CourseCard
                     key={course.id || course.title}
                     course={course}
-                    onAddToCart={addCourseToCart}
+                    onAddToCart={showCart ? addCourseToCart : undefined}
                     inCart={items.some(
                       (x) =>
                         x.type === "course" &&

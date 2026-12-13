@@ -16,6 +16,7 @@ export default function BundleDetail() {
   const navigate = useNavigate();
   const { addItem } = useCart();
   const { isAuthenticated, isLoadingAuth } = useAuth();
+  const showCart = Boolean(isAuthenticated) && !isLoadingAuth;
 
   const category = CATEGORIES.find((c) => c.id === offer?.categoryId);
   const courses = (category?.courses || []).filter((c) => offer?.titles?.includes(c.title));
@@ -35,6 +36,10 @@ export default function BundleDetail() {
 
   const addBundle = () => {
     if (!offer) return;
+    if (!showCart) {
+      goCheckout();
+      return;
+    }
     addItem(
       {
         type: "bundle",
@@ -54,6 +59,10 @@ export default function BundleDetail() {
   };
 
   const addCourse = (course) => {
+    if (!showCart) {
+      goCheckout();
+      return;
+    }
     const priceOffer = retailOfferForTitle(course.title);
     addItem({
       type: "course",
@@ -114,18 +123,20 @@ export default function BundleDetail() {
                 {formatInr(solo)}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={addBundle}
-              className="inline-flex items-center gap-2 min-h-11 px-6 rounded-xl text-sm font-semibold text-white"
-              style={{
-                background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
-                boxShadow: "0 0 16px rgba(124,58,237,0.35)",
-              }}
-            >
-              <ShoppingCart className="w-4 h-4" />
-              Add bundle to cart
-            </button>
+            {showCart ? (
+              <button
+                type="button"
+                onClick={addBundle}
+                className="inline-flex items-center gap-2 min-h-11 px-6 rounded-xl text-sm font-semibold text-white"
+                style={{
+                  background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
+                  boxShadow: "0 0 16px rgba(124,58,237,0.35)",
+                }}
+              >
+                <ShoppingCart className="w-4 h-4" />
+                Add bundle to cart
+              </button>
+            ) : null}
           </div>
         </div>
       </div>
@@ -219,16 +230,18 @@ export default function BundleDetail() {
                     {course.level ? ` · ${course.level}` : ""}
                   </p>
                 </div>
-                <div className="flex gap-2 flex-shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => addCourse(course)}
-                    className="px-4 min-h-10 inline-flex items-center rounded-xl text-xs font-semibold text-white"
-                    style={{ background: "linear-gradient(135deg, #7c3aed, #4f46e5)" }}
-                  >
-                    Add course
-                  </button>
-                </div>
+                {showCart ? (
+                  <div className="flex gap-2 flex-shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => addCourse(course)}
+                      className="px-4 min-h-10 inline-flex items-center rounded-xl text-xs font-semibold text-white"
+                      style={{ background: "linear-gradient(135deg, #7c3aed, #4f46e5)" }}
+                    >
+                      Add course
+                    </button>
+                  </div>
+                ) : null}
               </div>
             );
           })}
@@ -308,15 +321,17 @@ export default function BundleDetail() {
           <p className="text-sm mb-4" style={{ color: "#94a3b8" }}>
             {copy?.ctaBody || `Save ${formatInr(saved)} versus buying each course separately.`}
           </p>
-          <button
-            type="button"
-            onClick={addBundle}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white"
-            style={{ background: "linear-gradient(135deg, #7c3aed, #4f46e5)" }}
-          >
-            <CheckCircle2 className="w-4 h-4" />
-            Add bundle · {formatInr(offer.fee)}
-          </button>
+          {showCart ? (
+            <button
+              type="button"
+              onClick={addBundle}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white"
+              style={{ background: "linear-gradient(135deg, #7c3aed, #4f46e5)" }}
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              Add bundle · {formatInr(offer.fee)}
+            </button>
+          ) : null}
         </div>
       </div>
     </div>

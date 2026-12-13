@@ -57,6 +57,7 @@ export default function BlogPost() {
   const navigate = useNavigate();
   const { addItem } = useCart();
   const { isAuthenticated, isLoadingAuth } = useAuth();
+  const showCart = Boolean(isAuthenticated) && !isLoadingAuth;
 
   const { data: internshipsRaw } = useQuery({
     queryKey: ["internships"],
@@ -76,6 +77,10 @@ export default function BlogPost() {
 
   const addGuideToCart = () => {
     if (!post) return;
+    if (!showCart) {
+      goCheckout();
+      return;
+    }
     const program = internshipForGuide(post, internships);
     if (program?.id) {
       addItem({
@@ -92,6 +97,10 @@ export default function BlogPost() {
   const enrollThisCourse = () => {
     const product = catalogCourseProduct(post);
     if (!product) return;
+    if (!showCart) {
+      goCheckout();
+      return;
+    }
     addItem(product);
     goCheckout();
   };
@@ -187,7 +196,7 @@ export default function BlogPost() {
             {!careerGuide && courseProduct ? (
               <BlogCourseHeroCard
                 post={post}
-                onEnroll={enrollThisCourse}
+                onEnroll={showCart ? enrollThisCourse : undefined}
                 feeItem={courseProduct}
                 titleAs={
                   slug === "smm-social-media-marketing" ||
@@ -539,18 +548,20 @@ export default function BlogPost() {
                 {internshipPage.navTitle}
               </Link>
             ) : null}
-            <button
-              type="button"
-              onClick={addGuideToCart}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white transition-all hover:scale-105"
-              style={{
-                background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
-                boxShadow: "0 0 16px rgba(124,58,237,0.35)",
-              }}
-            >
-              <ShoppingCart className="w-4 h-4" />
-              Add internship to cart
-            </button>
+            {showCart ? (
+              <button
+                type="button"
+                onClick={addGuideToCart}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white transition-all hover:scale-105"
+                style={{
+                  background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
+                  boxShadow: "0 0 16px rgba(124,58,237,0.35)",
+                }}
+              >
+                <ShoppingCart className="w-4 h-4" />
+                Add internship to cart
+              </button>
+            ) : null}
           </div>
         </div>
 

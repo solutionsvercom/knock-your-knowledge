@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { trackAddToCart } from "@/lib/analytics";
 
 const STORAGE_KEY = "kyk_cart_v2";
 
@@ -40,11 +41,13 @@ export function CartProvider({ children }) {
     const drop = new Set(
       (Array.isArray(opts.remove) ? opts.remove : []).map((r) => `${r.type}:${r.id}`)
     );
+    const stored = { ...item, price: Number(item.price) || 0 };
     setItems((prev) => {
       const next = prev.filter((x) => `${x.type}:${x.id}` !== key && !drop.has(`${x.type}:${x.id}`));
-      next.push({ ...item, price: Number(item.price) || 0 });
+      next.push(stored);
       return next;
     });
+    trackAddToCart(stored);
   }, []);
 
   const removeItem = useCallback((type, id) => {

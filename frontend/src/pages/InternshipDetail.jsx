@@ -49,6 +49,7 @@ export default function InternshipDetail() {
   const navigate = useNavigate();
   const { addItem } = useCart();
   const { isAuthenticated, isLoadingAuth } = useAuth();
+  const showCart = Boolean(isAuthenticated) && !isLoadingAuth;
   const { openContactForm } = useContactForm();
 
   const { data: internshipsRaw, isLoading } = useQuery({
@@ -77,6 +78,10 @@ export default function InternshipDetail() {
 
   const addInternshipToCart = () => {
     if (!item) return;
+    if (!showCart) {
+      goCheckout();
+      return;
+    }
     addItem({
       type: "internship",
       id: item.id,
@@ -162,18 +167,20 @@ export default function InternshipDetail() {
             >
               Apply Now
             </button>
-            <button
-              type="button"
-              onClick={addInternshipToCart}
-              className="inline-flex items-center gap-2 min-h-11 px-6 rounded-xl text-sm font-semibold text-white"
-              style={{
-                background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
-                boxShadow: "0 0 16px rgba(124,58,237,0.35)",
-              }}
-            >
-              <ShoppingCart className="w-4 h-4" />
-              Add to cart
-            </button>
+            {showCart ? (
+              <button
+                type="button"
+                onClick={addInternshipToCart}
+                className="inline-flex items-center gap-2 min-h-11 px-6 rounded-xl text-sm font-semibold text-white"
+                style={{
+                  background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
+                  boxShadow: "0 0 16px rgba(124,58,237,0.35)",
+                }}
+              >
+                <ShoppingCart className="w-4 h-4" />
+                Add to cart
+              </button>
+            ) : null}
           </div>
         </div>
       </div>
@@ -481,15 +488,17 @@ export default function InternshipDetail() {
             >
               Apply Now
             </button>
-            <button
-              type="button"
-              onClick={addInternshipToCart}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white"
-              style={{ background: "linear-gradient(135deg, #7c3aed, #4f46e5)" }}
-            >
-              <ShoppingCart className="w-4 h-4" />
-              Add to cart · {formatInr(feeBase)} + GST
-            </button>
+            {showCart ? (
+              <button
+                type="button"
+                onClick={addInternshipToCart}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white"
+                style={{ background: "linear-gradient(135deg, #7c3aed, #4f46e5)" }}
+              >
+                <ShoppingCart className="w-4 h-4" />
+                Add to cart · {formatInr(feeBase)} + GST
+              </button>
+            ) : null}
           </div>
         </div>
       </div>

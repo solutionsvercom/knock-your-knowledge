@@ -43,18 +43,20 @@ export default function BlogCourseHeroCard({ post, onEnroll, feeItem, titleAs = 
       </div>
 
       <div className="flex flex-col gap-2">
-        <button
-          type="button"
-          onClick={onEnroll}
-          className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-xl text-sm font-semibold text-white transition-all hover:scale-[1.02]"
-          style={{
-            background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
-            boxShadow: "0 0 16px rgba(124,58,237,0.4)",
-          }}
-        >
-          <ShoppingCart className="w-4 h-4" />
-          Enroll now
-        </button>
+        {onEnroll ? (
+          <button
+            type="button"
+            onClick={onEnroll}
+            className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-xl text-sm font-semibold text-white transition-all hover:scale-[1.02]"
+            style={{
+              background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
+              boxShadow: "0 0 16px rgba(124,58,237,0.4)",
+            }}
+          >
+            <ShoppingCart className="w-4 h-4" />
+            Enroll now
+          </button>
+        ) : null}
         <Link
           to={`/Blog/${post.slug}/videos`}
           className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-xl text-sm font-semibold transition-all hover:scale-[1.02]"

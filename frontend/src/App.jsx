@@ -27,6 +27,7 @@ import AdminSalesPage from './pages/admin/AdminSalesPage';
 import AdminTicketsPage from './pages/admin/AdminTicketsPage';
 import AdminCapstoneReviewsPage from './pages/admin/AdminCapstoneReviewsPage';
 import AdminLeadsPage from './pages/admin/AdminLeadsPage';
+import AdminTrackingPage from './pages/admin/AdminTrackingPage';
 import AdminLiveClassesPage from './pages/admin/AdminLiveClassesPage';
 import AdminPasswordPage from './pages/admin/AdminPasswordPage';
 import BlogPost from './pages/BlogPost';
@@ -152,6 +153,7 @@ const AuthenticatedApp = () => {
         <Route path="capstone-reviews" element={<AdminCapstoneReviewsPage />} />
         <Route path="live-classes" element={<AdminLiveClassesPage />} />
         <Route path="leads" element={<AdminLeadsPage />} />
+        <Route path="tracking" element={<AdminTrackingPage />} />
         <Route path="courses" element={<AdminCoursesPage />} />
         <Route path="users" element={<AdminUsersPage />} />
         <Route path="password" element={<AdminPasswordPage />} />

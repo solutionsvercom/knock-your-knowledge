@@ -43,6 +43,7 @@ export default function Internships() {
   const location = useLocation();
   const { addItem } = useCart();
   const { isAuthenticated, isLoadingAuth } = useAuth();
+  const showCart = Boolean(isAuthenticated) && !isLoadingAuth;
   const { openContactForm } = useContactForm();
 
   const openApplyForm = (programTitle) => {
@@ -93,6 +94,12 @@ export default function Internships() {
   });
 
   const addInternshipToCart = (item) => {
+    if (isLoadingAuth) return;
+    if (!isAuthenticated) {
+      navigate(`/login?mode=signup&next=${encodeURIComponent("/Checkout")}`);
+      return;
+    }
+
     addItem({
       type: "internship",
       id: item.id,
@@ -100,14 +107,6 @@ export default function Internships() {
       price: internshipUnitPrice(item),
       thumbnail: item.image || item.company_logo || "",
     });
-
-    if (isLoadingAuth) return;
-
-    if (!isAuthenticated) {
-      navigate(`/login?mode=signup&next=${encodeURIComponent("/Checkout")}`);
-      return;
-    }
-
     navigate("/Checkout");
   };
 
@@ -327,18 +326,20 @@ export default function Internships() {
                     >
                       Apply Now
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => addInternshipToCart(item)}
-                      className="w-full lg:w-auto min-h-[48px] px-6 rounded-xl text-base font-semibold text-white transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
-                      style={{
-                        background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
-                        boxShadow: "0 0 16px rgba(124,58,237,0.35)",
-                      }}
-                    >
-                      <ShoppingCart className="w-4 h-4" />
-                      Add to cart
-                    </button>
+                    {showCart ? (
+                      <button
+                        type="button"
+                        onClick={() => addInternshipToCart(item)}
+                        className="w-full lg:w-auto min-h-[48px] px-6 rounded-xl text-base font-semibold text-white transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
+                        style={{
+                          background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
+                          boxShadow: "0 0 16px rgba(124,58,237,0.35)",
+                        }}
+                      >
+                        <ShoppingCart className="w-4 h-4" />
+                        Add to cart
+                      </button>
+                    ) : null}
                     <div className="text-xs text-center mt-1" style={{ color: "#334155" }}>
                       {item.deadline && (
                         <span className="flex items-center gap-1 justify-center">

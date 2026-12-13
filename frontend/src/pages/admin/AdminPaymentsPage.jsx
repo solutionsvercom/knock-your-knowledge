@@ -104,7 +104,9 @@ export default function AdminPaymentsPage() {
                   Invoice
                 </th>
                 <th className="px-3 py-3 font-medium">Customer</th>
+                <th className="px-3 py-3 font-medium">Type</th>
                 <th className="px-3 py-3 font-medium">Items</th>
+                <th className="px-3 py-3 font-medium">Source</th>
                 <th className="px-3 py-3 font-medium">Coupon</th>
                 <th className="px-3 py-3 font-medium">Amount</th>
                 <th className="px-3 py-3 font-medium">Status</th>
@@ -124,9 +126,13 @@ export default function AdminPaymentsPage() {
                     <p className="text-xs text-slate-500">{p.customer?.email}</p>
                     <p className="text-xs text-slate-600">{p.customer?.contact}</p>
                   </td>
+                  <td className="px-3 py-3 text-xs text-violet-300 uppercase">
+                    {[...new Set((p.items || []).map((i) => i.type).filter(Boolean))].join(", ") || "—"}
+                  </td>
                   <td className="px-3 py-3 text-xs text-slate-400 max-w-[200px]">
                     {(p.items || []).map((i) => i.title).join(", ") || "—"}
                   </td>
+                  <td className="px-3 py-3 text-xs text-slate-400">{p.trafficSource || p.attribution?.trafficSource || "direct"}</td>
                   <td className="px-3 py-3 text-slate-400 text-xs">{p.coupon || "—"}</td>
                   <td className="px-3 py-3 text-emerald-400 font-semibold">{formatInr(p.amountInr)}</td>
                   <td className="px-3 py-3">

@@ -17,6 +17,12 @@ const enrollmentSchema = new mongoose.Schema(
     paymentId: { type: String, default: "", index: true },
     invoiceNumber: { type: String, required: true, unique: true },
     status: { type: String, enum: ["paid", "refunded"], default: "paid" },
+    trafficSource: { type: String, default: "direct" },
+    fbclid: { type: String, default: "" },
+    utmSource: { type: String, default: "" },
+    utmMedium: { type: String, default: "" },
+    utmCampaign: { type: String, default: "" },
+    sessionId: { type: String, default: "" },
   },
   { timestamps: true }
 );

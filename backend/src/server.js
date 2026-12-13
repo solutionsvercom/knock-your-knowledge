@@ -18,6 +18,7 @@ import liveClassesRouter from "./routes/liveClasses.js";
 import notificationsRouter from "./routes/notifications.js";
 import cloudinaryRouter from "./routes/cloudinary.js";
 import learningRouter from "./routes/learning.js";
+import trackingRouter from "./routes/tracking.js";
 import mongoose from "mongoose";
 import {
   applyInitialHtmlSeo,
@@ -106,6 +107,7 @@ app.use("/api/notifications", notificationsRouter);
 app.use("/api/admin", adminRouter);
 app.use("/api/cloudinary", cloudinaryRouter);
 app.use("/api/learning", learningRouter);
+app.use("/api/tracking", trackingRouter);
 
 app.use((req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();

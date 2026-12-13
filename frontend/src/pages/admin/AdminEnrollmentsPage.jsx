@@ -127,7 +127,9 @@ export default function AdminEnrollmentsPage() {
               <tr className="text-xs text-slate-500 border-b border-white/5">
                 <th className="px-5 py-3 font-medium">Invoice</th>
                 <th className="px-3 py-3 font-medium">Student</th>
-                <th className="px-3 py-3 font-medium">Course</th>
+                <th className="px-3 py-3 font-medium">Type</th>
+                <th className="px-3 py-3 font-medium">Item</th>
+                <th className="px-3 py-3 font-medium">Source</th>
                 <th className="px-3 py-3 font-medium">Coupon</th>
                 <th className="px-3 py-3 font-medium">Paid</th>
                 <th className="px-5 py-3 font-medium">Date</th>
@@ -142,7 +144,9 @@ export default function AdminEnrollmentsPage() {
                     <p className="text-white">{e.studentName || "—"}</p>
                     <p className="text-xs text-slate-500">{e.studentEmail}</p>
                   </td>
+                  <td className="px-3 py-3 text-xs text-violet-300 uppercase">{e.itemType || "—"}</td>
                   <td className="px-3 py-3 text-slate-300">{e.itemTitle}</td>
+                  <td className="px-3 py-3 text-xs text-slate-400">{e.trafficSource || "direct"}</td>
                   <td className="px-3 py-3 text-slate-400 text-xs">{e.coupon || "—"}</td>
                   <td className="px-3 py-3 text-emerald-400 font-semibold">{formatInr(e.amountPaid)}</td>
                   <td className="px-5 py-3 text-slate-500 text-xs">{formatDate(e.createdAt)}</td>
