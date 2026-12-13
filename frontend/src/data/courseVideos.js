@@ -22,9 +22,9 @@ const LESSON_MINS = [8, 12, 15, 10];
  * Example:
  * { "python-programming": { "t01-v01": { publicId: "kyk/courses/python-programming/t01/v01", ready: true } } }
  *
- * Full `url` wins over the generated Cloudinary path. Course videos live at cloud `dxfzm62bv`
- * with public IDs at the upload root (not under kyk/courses/…). Delivery compression is applied
- * via optimizeCloudinaryVideoUrl (eco quality + capped 1280p H.264 MP4).
+ * Full `url` wins over the generated Cloudinary path. Course videos live at clouds `dxfzm62bv`
+ * or `dzqn75ugc`, with public IDs at the upload root (not under kyk/courses/…). Delivery
+ * compression is applied via optimizeCloudinaryVideoUrl (eco quality + capped 1280p H.264 MP4).
  */
 export const COURSE_VIDEO_OVERRIDES = {
   "python-programming": {
@@ -517,6 +517,88 @@ export const COURSE_VIDEO_OVERRIDES = {
     "t05-v04": {
       publicId: "Team_Workflow_Project_recap_Video-compressed_ndvxvs",
       url: "https://res.cloudinary.com/dxfzm62bv/video/upload/v1796917637/Team_Workflow_Project_recap_Video-compressed_ndvxvs.mp4",
+    },
+  },
+  "seo-search-engine-optimization": {
+    "t01-v01": {
+      publicId: "SEO_Fundamentals_Introduction_Video-compressed_bevitn",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158815/SEO_Fundamentals_Introduction_Video-compressed_bevitn.mp4",
+    },
+    "t01-v02": {
+      publicId: "SEO_Fundamentals_Core_concepts_Video-compressed_nsco1c",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158828/SEO_Fundamentals_Core_concepts_Video-compressed_nsco1c.mp4",
+    },
+    "t01-v03": {
+      publicId: "SEO_Fundamentals_Hands_on_practice_Video-compressed_rhzfcz",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158794/SEO_Fundamentals_Hands_on_practice_Video-compressed_rhzfcz.mp4",
+    },
+    "t01-v04": {
+      publicId: "SEO_Fundamentals_Project_recap_Video-compressed_ijrnxv",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158801/SEO_Fundamentals_Project_recap_Video-compressed_ijrnxv.mp4",
+    },
+    "t02-v01": {
+      publicId: "Keyword_Research_Introduction_Video-compressed_povifa",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158696/Keyword_Research_Introduction_Video-compressed_povifa.mp4",
+    },
+    "t02-v02": {
+      publicId: "Keyword_Research_Core_concepts_Video-compressed_ga66u4",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158707/Keyword_Research_Core_concepts_Video-compressed_ga66u4.mp4",
+    },
+    "t02-v03": {
+      publicId: "Keyword_Research_Hands-on_practice_Video-compressed_gqjthu",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158699/Keyword_Research_Hands-on_practice_Video-compressed_gqjthu.mp4",
+    },
+    "t02-v04": {
+      publicId: "Keyword_Research_Project_recap_Video-compressed_fwx198",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158702/Keyword_Research_Project_recap_Video-compressed_fwx198.mp4",
+    },
+    "t03-v01": {
+      publicId: "On-Page_SEO_Introduction_vIDEO-compressed_ilw1du",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158809/On-Page_SEO_Introduction_vIDEO-compressed_ilw1du.mp4",
+    },
+    "t03-v02": {
+      publicId: "On-Page_SEO_Core_concepts_Video-compressed_cvdcxx",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158780/On-Page_SEO_Core_concepts_Video-compressed_cvdcxx.mp4",
+    },
+    "t03-v03": {
+      publicId: "On-Page_SEO_Hands-on_practice_Video-compressed_s1txud",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158789/On-Page_SEO_Hands-on_practice_Video-compressed_s1txud.mp4",
+    },
+    "t03-v04": {
+      publicId: "On-Page_SEO_Project_recap_Video-compressed_z8iqcc",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158796/On-Page_SEO_Project_recap_Video-compressed_z8iqcc.mp4",
+    },
+    "t04-v01": {
+      publicId: "Technical_SEO_Introduction_Video-compressed_zboh0o",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158800/Technical_SEO_Introduction_Video-compressed_zboh0o.mp4",
+    },
+    "t04-v02": {
+      publicId: "Technical_SEO_Core_concepts_Video-compressed_nuip4f",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158810/Technical_SEO_Core_concepts_Video-compressed_nuip4f.mp4",
+    },
+    "t04-v03": {
+      publicId: "Technical_SEO_Hands-on_practice_Video-compressed_dnudqh",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158814/Technical_SEO_Hands-on_practice_Video-compressed_dnudqh.mp4",
+    },
+    "t04-v04": {
+      publicId: "Technical_SEO_Project_recap_Video-compressed_pd26yp",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158821/Technical_SEO_Project_recap_Video-compressed_pd26yp.mp4",
+    },
+    "t05-v01": {
+      publicId: "Link_Building_Introduction_video-compressed_o5smet",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158728/Link_Building_Introduction_video-compressed_o5smet.mp4",
+    },
+    "t05-v02": {
+      publicId: "Link_Building_Core_concepts_Video-compressed_hitwbh",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158696/Link_Building_Core_concepts_Video-compressed_hitwbh.mp4",
+    },
+    "t05-v03": {
+      publicId: "Link_Building_Hands-on_practice_video-compressed_aqwad7",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158694/Link_Building_Hands-on_practice_video-compressed_aqwad7.mp4",
+    },
+    "t05-v04": {
+      publicId: "Link_Building_Project_recap_Video-compressed_ipjil9",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158790/Link_Building_Project_recap_Video-compressed_ipjil9.mp4",
     },
   },
   "data-science": {
