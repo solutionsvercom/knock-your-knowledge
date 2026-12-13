@@ -929,6 +929,88 @@ export const COURSE_VIDEO_OVERRIDES = {
       url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158481/Sitemaps_Robots_Project_recap_Video-compressed_cnjqvn.mp4",
     },
   },
+  "ai-tools-in-digital-marketing": {
+    "t01-v01": {
+      publicId: "AI_for_Content_Introduction_Video-compressed_mpdkx3",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158170/AI_for_Content_Introduction_Video-compressed_mpdkx3.mp4",
+    },
+    "t01-v02": {
+      publicId: "AI_for_Content_Core_concepts_Video-compressed_zasynj",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158186/AI_for_Content_Core_concepts_Video-compressed_zasynj.mp4",
+    },
+    "t01-v03": {
+      publicId: "AI_for_Content_Hands-on_practice_Video-compressed_j4mxwa",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158170/AI_for_Content_Hands-on_practice_Video-compressed_j4mxwa.mp4",
+    },
+    "t01-v04": {
+      publicId: "AI_for_Content_Project_recap_Video-compressed_nx1fog",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158184/AI_for_Content_Project_recap_Video-compressed_nx1fog.mp4",
+    },
+    "t02-v01": {
+      publicId: "AI_SEO_Tools_Introduction-compressed_veh5li",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158194/AI_SEO_Tools_Introduction-compressed_veh5li.mp4",
+    },
+    "t02-v02": {
+      publicId: "AI_SEO_Tools_Core_concepts_Video-compressed_eqhb41",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158192/AI_SEO_Tools_Core_concepts_Video-compressed_eqhb41.mp4",
+    },
+    "t02-v03": {
+      publicId: "AI_SEO_Tools_Hands-on_practice_Video-compressed_cwydpt",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158178/AI_SEO_Tools_Hands-on_practice_Video-compressed_cwydpt.mp4",
+    },
+    "t02-v04": {
+      publicId: "AI_SEO_Tools_Project_recap_Video-compressed_rzqvdq",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158206/AI_SEO_Tools_Project_recap_Video-compressed_rzqvdq.mp4",
+    },
+    "t03-v01": {
+      publicId: "AI_Ad_Creatives_Introduction_Video-compressed_trz6xm",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158166/AI_Ad_Creatives_Introduction_Video-compressed_trz6xm.mp4",
+    },
+    "t03-v02": {
+      publicId: "AI_Ad_Creatives_Core_Concept_Video-compressed_lrlkrr",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158178/AI_Ad_Creatives_Core_Concept_Video-compressed_lrlkrr.mp4",
+    },
+    "t03-v03": {
+      publicId: "AI_Ad_Creatives_Hands-on_practice_Video-compressed_ekbaas",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158162/AI_Ad_Creatives_Hands-on_practice_Video-compressed_ekbaas.mp4",
+    },
+    "t03-v04": {
+      publicId: "AI_Ad_Creatives_Project_recap_Video-compressed_lqvg9h",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158167/AI_Ad_Creatives_Project_recap_Video-compressed_lqvg9h.mp4",
+    },
+    "t04-v01": {
+      publicId: "Chatbot_Marketing_Introduction_Video-compressed_huchor",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158214/Chatbot_Marketing_Introduction_Video-compressed_huchor.mp4",
+    },
+    "t04-v02": {
+      publicId: "Chatbot_Marketing_Core_concepts_Video-compressed_qgil7x",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158208/Chatbot_Marketing_Core_concepts_Video-compressed_qgil7x.mp4",
+    },
+    "t04-v03": {
+      publicId: "Chatbot_Marketing_Hands-on_practice_Video-compressed_zqywe5",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158202/Chatbot_Marketing_Hands-on_practice_Video-compressed_zqywe5.mp4",
+    },
+    "t04-v04": {
+      publicId: "Chatbot_Marketing_Project_recap_Video-compressed_yynhsl",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158215/Chatbot_Marketing_Project_recap_Video-compressed_yynhsl.mp4",
+    },
+    "t05-v01": {
+      publicId: "Automation_Workflows_Introduction_Video-compressed_ep7v36",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158195/Automation_Workflows_Introduction_Video-compressed_ep7v36.mp4",
+    },
+    "t05-v02": {
+      publicId: "Automation_Workflows_Core_concepts_Video-compressed_zlvm9x",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158207/Automation_Workflows_Core_concepts_Video-compressed_zlvm9x.mp4",
+    },
+    "t05-v03": {
+      publicId: "Automation_Workflows_Hands-on_practice_Video-compressed_hiqpvr",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158186/Automation_Workflows_Hands-on_practice_Video-compressed_hiqpvr.mp4",
+    },
+    "t05-v04": {
+      publicId: "Automation_Workflows_Project_recap_Video-compressed_jaynpj",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158212/Automation_Workflows_Project_recap_Video-compressed_jaynpj.mp4",
+    },
+  },
   "data-science": {
     "t01-v01": {
       publicId: "Data_Wrangling-introduction-compressed_nwczsr",
