@@ -847,6 +847,88 @@ export const COURSE_VIDEO_OVERRIDES = {
       url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797159206/Analytics_Project_recap_Video-compressed_xtdlof.mp4",
     },
   },
+  "google-webmaster-search-console": {
+    "t01-v01": {
+      publicId: "GSC_Overview_Introduction_Video-compressed_vipcjm",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158411/GSC_Overview_Introduction_Video-compressed_vipcjm.mp4",
+    },
+    "t01-v02": {
+      publicId: "GSC_Overview_Core_concepts_Video-compressed_rdy112",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158386/GSC_Overview_Core_concepts_Video-compressed_rdy112.mp4",
+    },
+    "t01-v03": {
+      publicId: "GSC_Overview_Hands-on_practice_video-compressed_setrvb",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158387/GSC_Overview_Hands-on_practice_video-compressed_setrvb.mp4",
+    },
+    "t01-v04": {
+      publicId: "GSC_Overview_Project_recap_Video-compressed_p2cfgf",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158382/GSC_Overview_Project_recap_Video-compressed_p2cfgf.mp4",
+    },
+    "t02-v01": {
+      publicId: "Performance_Reports_Introduction_Video-compressed_t2lorn",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158465/Performance_Reports_Introduction_Video-compressed_t2lorn.mp4",
+    },
+    "t02-v02": {
+      publicId: "Performance_Reports_Core_concepts_Video-compressed_jvglgb",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158467/Performance_Reports_Core_concepts_Video-compressed_jvglgb.mp4",
+    },
+    "t02-v03": {
+      publicId: "Performance_Reports_Hands-on_practice_Video-compressed_ijbteb",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158485/Performance_Reports_Hands-on_practice_Video-compressed_ijbteb.mp4",
+    },
+    "t02-v04": {
+      publicId: "Performance_Reports_Project_recap_Video-compressed_jbydr2",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158479/Performance_Reports_Project_recap_Video-compressed_jbydr2.mp4",
+    },
+    "t03-v01": {
+      publicId: "Index_Coverage_Introduction_Video-compressed_lrqw2h",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158459/Index_Coverage_Introduction_Video-compressed_lrqw2h.mp4",
+    },
+    "t03-v02": {
+      publicId: "Index_Coverage_Core_concepts_Video-compressed_qhs9dn",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158398/Index_Coverage_Core_concepts_Video-compressed_qhs9dn.mp4",
+    },
+    "t03-v03": {
+      publicId: "Index_Coverage_Hands-on_practice_Video-compressed_iocoip",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158456/Index_Coverage_Hands-on_practice_Video-compressed_iocoip.mp4",
+    },
+    "t03-v04": {
+      publicId: "Index_Coverage_Project_recap_Video-compressed_ax8pmc",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158480/Index_Coverage_Project_recap_Video-compressed_ax8pmc.mp4",
+    },
+    "t04-v01": {
+      publicId: "Core_Web_Vitals_Introduction_Video-compressed_onusqm",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158369/Core_Web_Vitals_Introduction_Video-compressed_onusqm.mp4",
+    },
+    "t04-v02": {
+      publicId: "Core_Web_Vitals_Core_concepts_Video-compressed_vhmg76",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158388/Core_Web_Vitals_Core_concepts_Video-compressed_vhmg76.mp4",
+    },
+    "t04-v03": {
+      publicId: "Core_Web_Vitals_Hands-on_practice_Video-compressed_hufc7z",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158380/Core_Web_Vitals_Hands-on_practice_Video-compressed_hufc7z.mp4",
+    },
+    "t04-v04": {
+      publicId: "Core_Web_Vitals_Project_recap_Video-compressed_xuu9xm",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158389/Core_Web_Vitals_Project_recap_Video-compressed_xuu9xm.mp4",
+    },
+    "t05-v01": {
+      publicId: "Sitemaps_Robots_Introduction_Video-compressed_tfep6t",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158480/Sitemaps_Robots_Introduction_Video-compressed_tfep6t.mp4",
+    },
+    "t05-v02": {
+      publicId: "Sitemaps_Robots_Core_concepts_Video-compressed_y04mun",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158511/Sitemaps_Robots_Core_concepts_Video-compressed_y04mun.mp4",
+    },
+    "t05-v03": {
+      publicId: "Sitemaps_Robots_Hands-on_practice_Video-compressed_tvnda8",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158482/Sitemaps_Robots_Hands-on_practice_Video-compressed_tvnda8.mp4",
+    },
+    "t05-v04": {
+      publicId: "Sitemaps_Robots_Project_recap_Video-compressed_cnjqvn",
+      url: "https://res.cloudinary.com/dzqn75ugc/video/upload/v1797158481/Sitemaps_Robots_Project_recap_Video-compressed_cnjqvn.mp4",
+    },
+  },
   "data-science": {
     "t01-v01": {
       publicId: "Data_Wrangling-introduction-compressed_nwczsr",
