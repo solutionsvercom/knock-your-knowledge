@@ -22,7 +22,7 @@ export const GA4_MEASUREMENT_ID = String(
 export const META_PIXEL_ID = String(import.meta.env.VITE_META_PIXEL_ID || "").trim();
 
 export function isRealGtmId(id = GTM_CONTAINER_ID) {
-  return /^GTM-[A-Z0-9]+$/i.test(String(id || "")) && String(id).toUpperCase() !== GTM_CONTAINER_ID_PLACEHOLDER;
+  return /^(GTM|GT)-[A-Z0-9]+$/i.test(String(id || "")) && String(id).toUpperCase() !== GTM_CONTAINER_ID_PLACEHOLDER;
 }
 
 export function isRealMetaPixelId(id = META_PIXEL_ID) {
