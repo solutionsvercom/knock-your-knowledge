@@ -38,7 +38,13 @@ export const adminApi = {
       adminFetch(`/tickets/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
   },
   leads: () => adminFetch("/leads"),
-  tracking: () => adminFetch("/tracking"),
+  tracking: ({ from, to } = {}) => {
+    const params = new URLSearchParams();
+    if (from) params.set("from", from);
+    if (to) params.set("to", to);
+    const query = params.toString();
+    return adminFetch(`/tracking${query ? `?${query}` : ""}`);
+  },
   cloudinarySign: (body) =>
     adminFetch("/cloudinary/sign", { method: "POST", body: JSON.stringify(body || {}) }),
   liveClasses: {

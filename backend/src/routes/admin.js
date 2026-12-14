@@ -657,14 +657,52 @@ router.patch("/capstones/:id", async (req, res) => {
   }
 });
 
+function parseIstDay(value, endOfDay) {
+  const day = String(value || "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+  const stamp = endOfDay ? `${day}T23:59:59.999+05:30` : `${day}T00:00:00.000+05:30`;
+  const date = new Date(stamp);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function createdAtRange(from, to) {
+  const range = {};
+  if (from) range.$gte = from;
+  if (to) range.$lte = to;
+  return Object.keys(range).length ? range : null;
+}
+
 /** Visitor sessions, conversion events, and attributed purchases */
-router.get("/tracking", async (_req, res) => {
+router.get("/tracking", async (req, res) => {
   try {
-    const [sessions, events, paidOrders, enrollments] = await Promise.all([
-      VisitorSession.find().sort({ updatedAt: -1 }).limit(200).lean(),
-      TrackingEvent.find().sort({ createdAt: -1 }).limit(300).lean(),
-      PaymentOrder.find({ status: "paid" }).sort({ createdAt: -1 }).limit(200).lean(),
-      Enrollment.find().sort({ createdAt: -1 }).limit(300).lean(),
+    let from = parseIstDay(req.query.from, false);
+    let to = parseIstDay(req.query.to, true);
+    if (from && to && from > to) {
+      from = parseIstDay(req.query.to, false);
+      to = parseIstDay(req.query.from, true);
+    }
+    const range = createdAtRange(from, to);
+    const sessionFilter = range
+      ? { $or: [{ updatedAt: range }, { createdAt: range }] }
+      : {};
+    const eventFilter = range ? { createdAt: range } : {};
+    const orderFilter = range ? { status: "paid", createdAt: range } : { status: "paid" };
+    const enrollmentFilter = range ? { createdAt: range } : {};
+    const sessionLimit = range ? 1000 : 200;
+    const eventLimit = range ? 2000 : 300;
+    const orderLimit = range ? 1000 : 200;
+
+    const [sessions, events, paidOrders, enrollments, sessionCount, eventCount, paidSum] = await Promise.all([
+      VisitorSession.find(sessionFilter).sort({ updatedAt: -1 }).limit(sessionLimit).lean(),
+      TrackingEvent.find(eventFilter).sort({ createdAt: -1 }).limit(eventLimit).lean(),
+      PaymentOrder.find(orderFilter).sort({ createdAt: -1 }).limit(orderLimit).lean(),
+      Enrollment.find(enrollmentFilter).sort({ createdAt: -1 }).limit(range ? 1000 : 300).lean(),
+      VisitorSession.countDocuments(sessionFilter),
+      TrackingEvent.countDocuments(eventFilter),
+      PaymentOrder.aggregate([
+        { $match: orderFilter },
+        { $group: { _id: null, total: { $sum: "$amountInr" } } },
+      ]),
     ]);
 
     const purchases = [];
@@ -714,9 +752,11 @@ router.get("/tracking", async (_req, res) => {
     }
 
     return res.json({
-      sessionCount: sessions.length,
-      eventCount: events.length,
-      purchaseTotal: paidOrders.reduce((sum, order) => sum + (order.amountInr || 0), 0),
+      sessionCount,
+      eventCount,
+      purchaseTotal: paidSum[0]?.total || 0,
+      from: req.query.from || "",
+      to: req.query.to || "",
       sessions,
       events: events.map((row) => ({ ...row, id: row._id })),
       purchases,

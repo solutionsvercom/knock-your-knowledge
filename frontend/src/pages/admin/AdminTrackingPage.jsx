@@ -1,7 +1,17 @@
 import React, { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { adminApi } from "@/api/adminApi";
-import { Search } from "lucide-react";
+import { CalendarDays, Search } from "lucide-react";
+
+const PRESETS = [
+  { id: "all", label: "All dates" },
+  { id: "today", label: "Today" },
+  { id: "yesterday", label: "Yesterday" },
+  { id: "7d", label: "Last 7 days" },
+  { id: "30d", label: "Last 30 days" },
+  { id: "month", label: "This month" },
+  { id: "custom", label: "Custom dates" },
+];
 
 function formatInr(n) {
   return `₹${Number(n || 0).toLocaleString("en-IN")}`;
@@ -19,17 +29,73 @@ function typeLabel(type) {
   return type || "—";
 }
 
+function ymd(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function rangeForPreset(preset) {
+  const today = new Date();
+  if (preset === "today") {
+    const day = ymd(today);
+    return { from: day, to: day };
+  }
+  if (preset === "yesterday") {
+    const day = new Date(today);
+    day.setDate(day.getDate() - 1);
+    const value = ymd(day);
+    return { from: value, to: value };
+  }
+  if (preset === "7d") {
+    const start = new Date(today);
+    start.setDate(start.getDate() - 6);
+    return { from: ymd(start), to: ymd(today) };
+  }
+  if (preset === "30d") {
+    const start = new Date(today);
+    start.setDate(start.getDate() - 29);
+    return { from: ymd(start), to: ymd(today) };
+  }
+  if (preset === "month") {
+    const start = new Date(today.getFullYear(), today.getMonth(), 1);
+    return { from: ymd(start), to: ymd(today) };
+  }
+  return { from: "", to: "" };
+}
+
 export default function AdminTrackingPage() {
   const [q, setQ] = useState("");
+  const [preset, setPreset] = useState("all");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [applied, setApplied] = useState({ from: "", to: "" });
+
   const { data, isLoading, error } = useQuery({
-    queryKey: ["admin-tracking"],
-    queryFn: () => adminApi.tracking(),
+    queryKey: ["admin-tracking", applied.from, applied.to],
+    queryFn: () => adminApi.tracking(applied),
     refetchInterval: 15000,
   });
 
   const sessions = data?.sessions || [];
   const events = data?.events || [];
   const purchases = data?.purchases || [];
+  const dateActive = Boolean(applied.from || applied.to);
+
+  const applyPreset = (id) => {
+    setPreset(id);
+    if (id === "custom") return;
+    const range = rangeForPreset(id);
+    setFrom(range.from);
+    setTo(range.to);
+    setApplied(range);
+  };
+
+  const applyCustom = () => {
+    setPreset("custom");
+    setApplied({ from, to });
+  };
 
   const filteredSessions = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -53,8 +119,23 @@ export default function AdminTrackingPage() {
     );
   }, [purchases, q]);
 
+  const filteredEvents = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    const rows = s
+      ? events.filter((row) =>
+          [row.event, row.itemType, row.itemTitle, row.path, row.trafficSource, row.userEmail]
+            .join(" ")
+            .toLowerCase()
+            .includes(s)
+        )
+      : events;
+    return rows.slice(0, 80);
+  }, [events, q]);
+
   if (isLoading) return <p className="text-slate-400 text-sm">Loading visitor CRM…</p>;
   if (error) return <p className="text-red-400 text-sm">{error.message}</p>;
+
+  const emptyLabel = dateActive ? "No records in this date range." : null;
 
   return (
     <div className="space-y-8">
@@ -73,6 +154,77 @@ export default function AdminTrackingPage() {
         <Stat label="Purchases" value={purchases.length} />
         <Stat label="Paid revenue" value={formatInr(data?.purchaseTotal)} />
       </div>
+
+      <section
+        className="rounded-2xl p-4 space-y-3"
+        style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}
+      >
+        <div className="flex items-center gap-2 text-sm text-white font-semibold">
+          <CalendarDays className="w-4 h-4 text-violet-300" />
+          Date filter
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {PRESETS.map((item) => {
+            const active = preset === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => applyPreset(item.id)}
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold"
+                style={{
+                  background: active ? "rgba(167,139,250,0.16)" : "rgba(255,255,255,0.04)",
+                  color: active ? "#c4b5fd" : "#94a3b8",
+                  border: active ? "1px solid rgba(167,139,250,0.35)" : "1px solid rgba(255,255,255,0.08)",
+                }}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap items-end gap-3">
+          <label className="block">
+            <span className="text-xs text-slate-500">From</span>
+            <input
+              type="date"
+              value={from}
+              onChange={(e) => {
+                setFrom(e.target.value);
+                setPreset("custom");
+              }}
+              className="mt-1 block h-10 px-3 rounded-xl text-sm text-white outline-none"
+              style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", colorScheme: "dark" }}
+            />
+          </label>
+          <label className="block">
+            <span className="text-xs text-slate-500">To</span>
+            <input
+              type="date"
+              value={to}
+              onChange={(e) => {
+                setTo(e.target.value);
+                setPreset("custom");
+              }}
+              className="mt-1 block h-10 px-3 rounded-xl text-sm text-white outline-none"
+              style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", colorScheme: "dark" }}
+            />
+          </label>
+          <button
+            type="button"
+            onClick={applyCustom}
+            className="h-10 px-4 rounded-xl text-sm font-semibold text-white"
+            style={{ background: "linear-gradient(135deg, #7c3aed, #4f46e5)" }}
+          >
+            Apply dates
+          </button>
+        </div>
+        <p className="text-xs text-slate-500">
+          {dateActive
+            ? `Showing ${applied.from || "the start"} to ${applied.to || "today"}.`
+            : "Showing every recorded date."}
+        </p>
+      </section>
 
       <div className="relative max-w-md">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
@@ -125,7 +277,9 @@ export default function AdminTrackingPage() {
               ))}
             </tbody>
           </table>
-          {filteredPurchases.length === 0 ? <p className="p-5 text-xs text-slate-500">No purchases recorded yet.</p> : null}
+          {filteredPurchases.length === 0 ? (
+            <p className="p-5 text-xs text-slate-500">{emptyLabel || "No purchases recorded yet."}</p>
+          ) : null}
         </div>
       </section>
 
@@ -168,7 +322,11 @@ export default function AdminTrackingPage() {
               ))}
             </tbody>
           </table>
-          {filteredSessions.length === 0 ? <p className="p-5 text-xs text-slate-500">No visitor sessions yet. Open the public site to start collecting paths.</p> : null}
+          {filteredSessions.length === 0 ? (
+            <p className="p-5 text-xs text-slate-500">
+              {emptyLabel || "No visitor sessions yet. Open the public site to start collecting paths."}
+            </p>
+          ) : null}
         </div>
       </section>
 
@@ -191,7 +349,7 @@ export default function AdminTrackingPage() {
               </tr>
             </thead>
             <tbody>
-              {events.slice(0, 80).map((row) => (
+              {filteredEvents.map((row) => (
                 <tr key={row.id} className="border-b border-white/5">
                   <td className="px-5 py-3 text-violet-300 text-xs font-semibold">{row.event}</td>
                   <td className="px-3 py-3 text-xs text-slate-400">{typeLabel(row.itemType)}</td>
@@ -202,6 +360,9 @@ export default function AdminTrackingPage() {
               ))}
             </tbody>
           </table>
+          {filteredEvents.length === 0 ? (
+            <p className="p-5 text-xs text-slate-500">{emptyLabel || "No events recorded yet."}</p>
+          ) : null}
         </div>
       </section>
     </div>

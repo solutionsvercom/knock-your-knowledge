@@ -33,7 +33,7 @@ const NAV = [
   { to: "/admin/tracking", label: "Visitor CRM", icon: Radar },
   { to: "/admin/courses", label: "Courses", icon: BookOpen },
   { to: "/admin/users", label: "Users", icon: Shield },
-  { to: "/admin/password", label: "Gmail & password", icon: KeyRound },
+  { to: "/admin/password", label: "Change password", icon: KeyRound },
 ];
 
 const ACCENT = "#a78bfa";
@@ -157,6 +157,18 @@ export default function AdminLayout() {
             <span className="text-slate-600 hidden sm:inline">·</span>
             <span className="text-xs text-slate-500 truncate hidden sm:inline">{location.pathname}</span>
           </div>
+          <div className="flex items-center gap-2">
+          <Link
+            to="/admin/password"
+            className="text-xs px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1"
+            style={{
+              background: "rgba(167,139,250,0.1)",
+              color: ACCENT,
+              border: "1px solid rgba(167,139,250,0.25)",
+            }}
+          >
+            <KeyRound className="w-3.5 h-3.5" /> Password
+          </Link>
           <Link
             to="/"
             className="text-xs px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1"
@@ -168,6 +180,7 @@ export default function AdminLayout() {
           >
             <Home className="w-3.5 h-3.5" /> Site
           </Link>
+          </div>
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
